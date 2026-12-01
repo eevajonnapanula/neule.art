@@ -278,7 +278,7 @@
         "titityy": true,
         "lankapuutarha": false,
         "lankakaisa": false,
-        "paapo": true,
+        "paapo": false,
         "linnanrouva": true,
         "piipashop": false,
         "somikki": true,
@@ -1216,5 +1216,5 @@
       }
     }
   ],
-  "updated": "2026-11-30T05:41:01.531Z"
+  "updated": "2026-12-01T13:39:14.386Z"
 }

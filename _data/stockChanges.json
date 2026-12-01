@@ -17590,5 +17590,11 @@
     "store": "paapo",
     "date": "2026-11-28T05:53:50.412Z",
     "change": "added"
+  },
+  {
+    "code": "1403",
+    "store": "paapo",
+    "date": "2026-12-01T13:39:14.386Z",
+    "change": "deleted"
   }
 ]
