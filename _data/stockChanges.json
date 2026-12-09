@@ -17596,5 +17596,23 @@
     "store": "paapo",
     "date": "2026-12-01T13:39:14.386Z",
     "change": "deleted"
+  },
+  {
+    "code": "0867",
+    "store": "somikki",
+    "date": "2026-12-09T09:00:43.891Z",
+    "change": "deleted"
+  },
+  {
+    "code": "9421",
+    "store": "somikki",
+    "date": "2026-12-09T09:00:43.891Z",
+    "change": "deleted"
+  },
+  {
+    "code": "9420",
+    "store": "somikki",
+    "date": "2026-12-09T09:00:43.891Z",
+    "change": "added"
   }
 ]

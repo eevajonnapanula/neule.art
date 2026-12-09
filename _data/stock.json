@@ -254,7 +254,7 @@
         "paapo": true,
         "linnanrouva": true,
         "piipashop": true,
-        "somikki": true,
+        "somikki": false,
         "denlykkeligesau": false
       },
       "titles": {
@@ -632,7 +632,7 @@
         "paapo": true,
         "linnanrouva": true,
         "piipashop": true,
-        "somikki": true,
+        "somikki": false,
         "denlykkeligesau": false
       },
       "titles": {
@@ -1064,7 +1064,7 @@
         "paapo": true,
         "linnanrouva": true,
         "piipashop": true,
-        "somikki": false,
+        "somikki": true,
         "denlykkeligesau": false
       },
       "titles": {
@@ -1216,5 +1216,5 @@
       }
     }
   ],
-  "updated": "2026-12-08T09:23:49.677Z"
+  "updated": "2026-12-09T09:00:43.891Z"
 }
