@@ -17614,5 +17614,17 @@
     "store": "somikki",
     "date": "2026-12-09T09:00:43.891Z",
     "change": "added"
+  },
+  {
+    "code": "0005",
+    "store": "paapo",
+    "date": "2026-12-10T12:30:00.792Z",
+    "change": "added"
+  },
+  {
+    "code": "1403",
+    "store": "paapo",
+    "date": "2026-12-10T12:30:00.792Z",
+    "change": "added"
   }
 ]
