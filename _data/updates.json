@@ -1,6 +1,14 @@
 {
   "en": [
     {
+      "title": "Removed Menita and Lasimäen Linnanrouva",
+      "datetime": "2026-12-26",
+      "items": [
+        "Removed Menita because the store went bankrupt.",
+        "Removed Lasimäen Linnanrouva as the web store is closed."
+      ]
+    },
+    {
       "title": "Neule.art has now Norwegian translations!",
       "datetime": "2025-04-29",
       "items": [
@@ -14,7 +22,7 @@
       "items": ["Bugfixes to RSS feed and fetching data from yarn stores."]
     },
     {
-      "title": "Remove Lankaidea",
+      "title": "Removed Lankaidea",
       "datetime": "2025-02-27",
       "items": ["Removed Lankaidea as it's closing."]
     },
@@ -153,7 +161,15 @@
       "items": ["The site is online!"]
     }
   ],
-  "fi": [
+  "fi": [    
+    {
+      "title": "Menitan ja Lasimäen Linnanrouvan poisto",
+      "datetime": "2026-12-26",
+      "items": [
+        "Menitan mentyä konkurssiin, on se poistettu listalta.",
+        "Lisäksi Lasimäen Linnanrouvan verkkokauppa on alhaalla, joten se on myös poistettu listalta."
+      ]
+    },
     {
       "title": "Neule.art on nyt käännetty myös norjaksi!",
       "datetime": "2025-04-29",

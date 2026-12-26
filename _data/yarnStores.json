@@ -11,12 +11,6 @@
     "key": "titityy",
     "linkToStock": "https://titityy.fi/fi/product/istex-lettlopi/10037"
   },
-  "menita": {
-    "name": "Menita",
-    "country": "FIN",
-    "key": "menita",
-    "linkToStock": "https://www.menita.fi/product/185/istex-lettlopi"
-  },
   "lankapuutarha": {
     "name": "Lankapuutarha",
     "country": "FIN",
@@ -34,12 +28,6 @@
     "country": "FIN",
     "key": "paapo",
     "linkToStock": "https://paapo.fi/p37677/istex-lettlopi"
-  },
-  "linnanrouva": {
-    "name": "Lasimäen Linnanrouva",
-    "country": "FIN",
-    "key": "linnanrouva",
-    "linkToStock": "https://linnanrouva.myshopify.com/products/istex-lettlopi-50-g"
   },
   "piipashop": {
     "name": "PiipaShop",
@@ -63,10 +51,8 @@
     "snurre",
     "titityy",
     "lankapuutarha",
-    "menita",
     "lankakaisa",
     "paapo",
-    "linnanrouva",
     "piipashop",
     "somikki",
     "denlykkeligesau"

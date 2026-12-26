@@ -4,1217 +4,1037 @@
       "code": "0085",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": true,
         "somikki": true,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "0085 Oatmeal Heather",
-        "menita": "",
         "titityy": "Oatmeal heather",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Vaalea luonnonruskea",
+        "lankakaisa": "Oatmeal heather",
         "paapo": "vaalea luonnon ruskea",
-        "linnanrouva": "",
         "piipashop": "Vaalea luonnonruskea",
         "somikki": "0085 vaalea luonnonruskea",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Oatmeal heather"
       }
     },
     {
       "code": "0005",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": false,
         "somikki": true,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "0005 Black heather",
-        "menita": "",
         "titityy": "Black heather",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Maleerattu musta",
+        "lankakaisa": "Black heather",
         "paapo": "meleerattu musta",
-        "linnanrouva": "",
         "piipashop": "Meleerattu musta Tilapäisesti loppunut",
         "somikki": "0005 Meleerattu musta",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Black heather"
       }
     },
     {
       "code": "0051",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": true,
         "somikki": true,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "0051 White",
-        "menita": "",
         "titityy": "White",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Valkoinen",
+        "lankakaisa": "White",
         "paapo": "valkoinen",
-        "linnanrouva": "",
         "piipashop": "Valkoinen",
         "somikki": "0051 Valkoinen",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "White"
       }
     },
     {
       "code": "0053",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": true,
         "somikki": true,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "0053 Acorn Heather",
-        "menita": "",
         "titityy": "Acorn heather",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Ruskea",
+        "lankakaisa": "Acorn heather",
         "paapo": "ruskea",
-        "linnanrouva": "",
         "piipashop": "Ruskea",
         "somikki": "0053 Ruskea",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Acorn heather"
       }
     },
     {
       "code": "0054",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": true,
         "somikki": true,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "0054 Ash heather",
-        "menita": "",
         "titityy": "Light ash heather",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Vaalea tuhkanharmaa",
+        "lankakaisa": "Light ash heather",
         "paapo": "vaalea tuhkanharmaa",
-        "linnanrouva": "",
         "piipashop": "Vaaleanharmaa",
         "somikki": "0054 Vaalea tuhkanharmaa",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Light ash heather"
       }
     },
     {
       "code": "0056",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": false,
         "somikki": true,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "0056 Light Grey Heather",
-        "menita": "",
         "titityy": "Ash heather",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Tuhkanharmaa",
+        "lankakaisa": "Ash heather",
         "paapo": "tuhkanharmaa",
-        "linnanrouva": "",
         "piipashop": "Tuhkanharmaa Tilapäisesti loppunut",
         "somikki": "0056 Tuhkanharmaa",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Ash heather"
       }
     },
     {
       "code": "0058",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": true,
         "somikki": true,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "0058 dark grey heather",
-        "menita": "",
         "titityy": "Dark grey heather",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Tummanharmaa",
+        "lankakaisa": "Dark grey heather",
         "paapo": "tummanharmaa",
-        "linnanrouva": "",
         "piipashop": "Tummanharmaa",
         "somikki": "0058 Tummanharmaa",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Dark grey heather"
       }
     },
     {
       "code": "0059",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": true,
         "somikki": true,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "0059 Black",
-        "menita": "",
         "titityy": "Black",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Musta",
+        "lankakaisa": "Black",
         "paapo": "musta",
-        "linnanrouva": "",
         "piipashop": "Musta",
         "somikki": "0059 musta",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Black"
       }
     },
     {
       "code": "0086",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": false,
         "somikki": true,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "0086 light beige heather",
-        "menita": "",
         "titityy": "Light beige heather",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Vaalea luonnonbeige",
+        "lankakaisa": "Light beige heather",
         "paapo": "vaalea luonnonbeige",
-        "linnanrouva": "",
         "piipashop": "Vaalea luonnonbeige Tilapäisesti loppunut",
         "somikki": "0086 vaalea luonnonbeige",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Light beige heather"
       }
     },
     {
       "code": "0867",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": true,
         "somikki": false,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "0867 Chocolate heather",
-        "menita": "",
         "titityy": "Chocolate heather",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Suklaanruskea",
+        "lankakaisa": "Chocolate heather",
         "paapo": "suklaanruskea",
-        "linnanrouva": "",
         "piipashop": "Suklaanruskea",
         "somikki": "0867 suklaanruskea",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Chocolate heather"
       }
     },
     {
       "code": "1403",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": false,
         "somikki": true,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "1403 Lapis Blue Heather",
-        "menita": "",
         "titityy": "Lapis blue heather",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Tummansininen",
+        "lankakaisa": "Lapis blue heather",
         "paapo": "tummansininen",
-        "linnanrouva": "",
         "piipashop": "Tummansininen Tilapäisesti loppunut",
         "somikki": "1403 Tummansininen",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Lapis blue heather"
       }
     },
     {
       "code": "1407",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": true,
         "somikki": true,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "1407 Pine green heather",
-        "menita": "",
         "titityy": "Pine green heather",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Männynvihreä",
+        "lankakaisa": "Pine green heather",
         "paapo": "männynvihreä",
-        "linnanrouva": "",
         "piipashop": "Männynvihreä",
         "somikki": "1407 Männynvihreä",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Pine green heather"
       }
     },
     {
       "code": "9434",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": true,
         "somikki": true,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "9434 Crimson red",
-        "menita": "",
         "titityy": "Crimson red",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Punainen",
+        "lankakaisa": "Crimson red",
         "paapo": "punainen",
-        "linnanrouva": "",
         "piipashop": "Punainen",
         "somikki": "9434 punainen",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Crimson red"
       }
     },
     {
       "code": "1419",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": true,
         "somikki": true,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "1419 Barley",
-        "menita": "",
         "titityy": "Barley",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Vaalea Ohranruskea",
+        "lankakaisa": "Barley",
         "paapo": "vaalea ohranruskea",
-        "linnanrouva": "",
         "piipashop": "Barley",
         "somikki": "1419 vaalea ohranruskea",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Barley"
       }
     },
     {
       "code": "1412",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": false,
         "somikki": true,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "1412 pink heather",
-        "menita": "",
         "titityy": "Pink heather",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Roosa",
+        "lankakaisa": "Pink heather",
         "paapo": "roosa",
-        "linnanrouva": "",
         "piipashop": "Roosa Tilapäisesti loppunut",
         "somikki": "1412 Roosa",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Pink heather"
       }
     },
     {
       "code": "1404",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": true,
         "somikki": true,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "1404 Glacier Blue heather",
-        "menita": "",
         "titityy": "Glacier blue heather",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Vaalea sinivihreä",
+        "lankakaisa": "Glacier blue heather",
         "paapo": "vaalea sinivihreä",
-        "linnanrouva": "",
         "piipashop": "Vaalea sinivihreä",
         "somikki": "1404 vaalea sinivihreä",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Glacier blue heather"
       }
     },
     {
       "code": "1406",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": true,
         "somikki": true,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "1406 Spring Green Heather",
-        "menita": "",
         "titityy": "Spring green heather",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Keväänvihreä",
+        "lankakaisa": "Spring green heather",
         "paapo": "keväänvihreä",
-        "linnanrouva": "",
         "piipashop": "Kevään vihreä",
         "somikki": "1406 keväänvihreä",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Spring green heather"
       }
     },
     {
       "code": "9431",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": true,
         "somikki": true,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "9431 Brick Heather",
-        "menita": "",
         "titityy": "Brick heather",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Tiili",
+        "lankakaisa": "Brick heather",
         "paapo": "tummanpunainen",
-        "linnanrouva": "",
         "piipashop": "Tiili",
         "somikki": "9431 Tiili",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Brick heather"
       }
     },
     {
       "code": "9427",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": true,
         "somikki": true,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "9427 Rust heather",
-        "menita": "",
         "titityy": "Rust heather",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Ruosteenruskea",
+        "lankakaisa": "Rust heather",
         "paapo": "ruosteenruskea",
-        "linnanrouva": "",
         "piipashop": "Ruosteenruskea",
         "somikki": "9427 Ruosteenruskea",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Rust heather"
       }
     },
     {
       "code": "9419",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": true,
         "somikki": true,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "9419 Ocean blue",
-        "menita": "",
         "titityy": "Ocean blue",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Merensinen",
+        "lankakaisa": "Ocean blue",
         "paapo": "merensininen",
-        "linnanrouva": "",
         "piipashop": "Merensininen",
         "somikki": "9419 Merensininen",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Ocean blue"
       }
     },
     {
       "code": "1416",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": true,
         "somikki": true,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "1416 Moor",
-        "menita": "",
         "titityy": "Moor",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Sammalenvihreä",
+        "lankakaisa": "Moor",
         "paapo": "sammalenvihreä",
-        "linnanrouva": "",
         "piipashop": "Sammalenvihreä",
         "somikki": "1416 Sammaleenvihreä",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Moore"
       }
     },
     {
       "code": "1417",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": true,
         "somikki": true,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "1417 Frost bite",
-        "menita": "",
         "titityy": "Frostbite",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Harmaanvihreä",
+        "lankakaisa": "Frostbite",
         "paapo": "harmaanvihreä",
-        "linnanrouva": "",
         "piipashop": "Harmaanvihreä",
         "somikki": "1417 Harmaanvihreä",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Frostbite"
       }
     },
     {
       "code": "1418",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": true,
         "somikki": true,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "1418 Straw",
-        "menita": "",
         "titityy": "Straw",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Vaalea beige",
+        "lankakaisa": "Straw",
         "paapo": "vaaleabeige",
-        "linnanrouva": "",
         "piipashop": "Vaalea beige",
         "somikki": "1418 vaalea beige",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Straw"
       }
     },
     {
       "code": "9421",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": false,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": true,
         "somikki": false,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "9421 Celery Green heather",
-        "menita": "",
         "titityy": "Celery green heather",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Sellerinvihreä",
+        "lankakaisa": "Celery green heather",
         "paapo": "sellerinvihreä",
-        "linnanrouva": "",
         "piipashop": "Sellerinvihreä",
         "somikki": "9421 Sellerinvihreä",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Celery green heather"
       }
     },
     {
       "code": "9426",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": false,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": true,
         "somikki": true,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "9426 Gold",
-        "menita": "",
         "titityy": "Golden heather",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Kellanvihreä",
+        "lankakaisa": "Golden heather",
         "paapo": "kellanvihreä",
-        "linnanrouva": "",
         "piipashop": "Kellanvihreä",
         "somikki": "9426 Kellanvihreä",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Golden heather"
       }
     },
     {
       "code": "9432",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": true,
         "somikki": true,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "9432 Grape Heather",
-        "menita": "",
         "titityy": "Grape heather",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Violetin sininen",
+        "lankakaisa": "Grape heather",
         "paapo": "violetinsininen",
-        "linnanrouva": "",
         "piipashop": "Violetinsininen",
         "somikki": "9432 Violetinsininen",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Grapefrukt heather"
       }
     },
     {
       "code": "9423",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": false,
         "somikki": false,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "9423 Lagoon heather",
-        "menita": "",
         "titityy": "Lagoon heather",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Tumma Sinivihreä",
+        "lankakaisa": "Lagoon heather",
         "paapo": "tumma sinivihreä",
-        "linnanrouva": "",
         "piipashop": "Tumma sinivihreä Tilapäisesti loppunut",
         "somikki": "9423 tumma sinivihreä",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Lagoon heather"
       }
     },
     {
       "code": "1700",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": true,
         "somikki": true,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "1700 Air blue",
-        "menita": "",
         "titityy": "Air blue",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Harmaansininen",
+        "lankakaisa": "Airblue",
         "paapo": "harmaansininen",
-        "linnanrouva": "",
         "piipashop": "Harmaansininen",
         "somikki": "1700 Harmaansininen",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Air blue"
       }
     },
     {
       "code": "1701",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": true,
         "somikki": true,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "1701 Fjord Blue",
-        "menita": "",
         "titityy": "Fjord blue",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Vuononsininen",
+        "lankakaisa": "Fjord blue",
         "paapo": "vuononsininen",
-        "linnanrouva": "",
         "piipashop": "Vuononsininen",
         "somikki": "1701 vuononsininen",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Fjord blue"
       }
     },
     {
       "code": "1702",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": true,
         "somikki": true,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "1702 Milkyway",
-        "menita": "",
         "titityy": "Milkyway",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Milkyway",
+        "lankakaisa": "Milkyway",
         "paapo": "milkyway",
-        "linnanrouva": "",
         "piipashop": "Milkyway",
         "somikki": "1702 Milkyway",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Milkway"
       }
     },
     {
       "code": "1703",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": true,
         "somikki": true,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "1703 Mimosa",
-        "menita": "",
         "titityy": "Mimosa",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Mimosa",
+        "lankakaisa": "Mimosa",
         "paapo": "mimosa",
-        "linnanrouva": "",
         "piipashop": "Mimosa",
         "somikki": "1703 mimosa",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Mimosa"
       }
     },
     {
       "code": "1704",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": true,
         "somikki": true,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "1704 Apricot",
-        "menita": "",
         "titityy": "Apricot",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Aprikoosi",
+        "lankakaisa": "Apricot",
         "paapo": "aprikoosi",
-        "linnanrouva": "",
         "piipashop": "Aprikoosi",
         "somikki": "1704 Aprikoosi",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Apricot"
       }
     },
     {
       "code": "1705",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": true,
         "somikki": true,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "1705 Royal fuchsia",
-        "menita": "",
         "titityy": "Royal fuchia",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Fuksia",
+        "lankakaisa": "Royal fuchsia",
         "paapo": "fuksia",
-        "linnanrouva": "",
         "piipashop": "Fuksia",
         "somikki": "1705 Fuksia",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Royal fuchsia"
       }
     },
     {
       "code": "1706",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": true,
         "somikki": true,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "1706 Lyme Grass",
-        "menita": "",
         "titityy": "Lyme grass",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Merivehnä",
+        "lankakaisa": "Lyme grass",
         "paapo": "merivehnä",
-        "linnanrouva": "",
         "piipashop": "Merivehnä",
         "somikki": "1706 Merivehnä",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Lyme grass"
       }
     },
     {
       "code": "1707",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": false,
         "somikki": false,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "1707 Galaxy",
-        "menita": "",
         "titityy": "Galaxy",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Galaksi",
+        "lankakaisa": "Galaxy",
         "paapo": "galaksi",
-        "linnanrouva": "",
         "piipashop": "Galaksi Tilapäisesti loppunut",
         "somikki": "",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Galaxy"
       }
     },
     {
       "code": "9418",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": true,
         "somikki": true,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "9418 Stoneblue heather",
-        "menita": "",
         "titityy": "Stone blue heather",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Tumma harmaansininen",
+        "lankakaisa": "Stone blue heather",
         "paapo": "tumma harmaansininen",
-        "linnanrouva": "",
         "piipashop": "Tumma harmaansininen",
         "somikki": "9418 harmaansininen",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Stone blue heather"
       }
     },
     {
       "code": "1409",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": true,
         "somikki": true,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "1409 Garnet Red Heather",
-        "menita": "",
         "titityy": "Garnet heather",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Granaattiomena",
+        "lankakaisa": "Garnet red heather",
         "paapo": "granaattiomena",
-        "linnanrouva": "",
         "piipashop": "Granaattiomena",
         "somikki": "1409 Granaattiomena",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Garnet red heather"
       }
     },
     {
       "code": "1415",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": true,
         "somikki": false,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "1415 Rough sea",
-        "menita": "",
         "titityy": "Rough sea",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Tumma vihertävänharmaa",
+        "lankakaisa": "Rough sea",
         "paapo": "tumma vihertävänharmaa",
-        "linnanrouva": "",
         "piipashop": "Tumma vihertävänharmaa",
         "somikki": "1415 tumma vihertävänharmaa",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Rough sea"
       }
     },
     {
       "code": "1414",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": true,
         "somikki": true,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "1414 Viol heather",
-        "menita": "",
         "titityy": "Violet heather",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Violetti",
+        "lankakaisa": "Violet heather",
         "paapo": "violetti",
-        "linnanrouva": "",
         "piipashop": "Violetti",
         "somikki": "1414 violetti",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Violet heather"
       }
     },
     {
       "code": "9420",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": true,
         "somikki": true,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "9420 Navy blue",
-        "menita": "",
         "titityy": "Navy blue",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Laivastonsininen",
+        "lankakaisa": "Navy blue",
         "paapo": "laivastonsininen",
-        "linnanrouva": "",
         "piipashop": "Laivastonsininen",
         "somikki": "9420 Laivastonsininen",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Navy blue"
       }
     },
     {
       "code": "0057",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": true,
         "somikki": false,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "0057 Grey heather",
-        "menita": "",
         "titityy": "Grey heather",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Harmaa",
+        "lankakaisa": "Grey heather",
         "paapo": "harmaa",
-        "linnanrouva": "",
         "piipashop": "Harmaa",
         "somikki": "0057 Harmaa",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Grey heather"
       }
     },
     {
       "code": "0052",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": true,
         "somikki": false,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "0052 Black sheep heather",
-        "menita": "",
         "titityy": "Black sheep heather",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Mustalammas",
+        "lankakaisa": "Black sheep",
         "paapo": "musta lammas",
-        "linnanrouva": "",
         "piipashop": "Musta lammas",
         "somikki": "",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Black sheep"
       }
     },
     {
       "code": "1420",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": false,
         "somikki": true,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "1420 Murky",
-        "menita": "",
         "titityy": "Bark",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Harmaanruskea",
+        "lankakaisa": "Murkey",
         "paapo": "harmaanruskea",
-        "linnanrouva": "",
         "piipashop": "Harmaanruskea Tilapäisesti loppunut",
         "somikki": "1420 Harmaanruskea",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Murkey"
       }
     },
     {
       "code": "1402",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": true,
         "somikki": true,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "1402 Heaven Blue heather",
-        "menita": "",
         "titityy": "Heaven blue",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Taivaansininen",
+        "lankakaisa": "Heaven blue heather",
         "paapo": "taivaansininen",
-        "linnanrouva": "",
         "piipashop": "Taivaansininen",
         "somikki": "1402 Vaaleansininen",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Heaven blue heather"
       }
     },
     {
       "code": "1405",
       "availability": {
         "snurre": true,
-        "menita": false,
         "titityy": true,
-        "lankapuutarha": false,
-        "lankakaisa": false,
+        "lankapuutarha": true,
+        "lankakaisa": true,
         "paapo": true,
-        "linnanrouva": false,
         "piipashop": true,
         "somikki": true,
-        "denlykkeligesau": false
+        "denlykkeligesau": true
       },
       "titles": {
         "snurre": "1405 botlte green heather",
-        "menita": "",
         "titityy": "Bottle green heather",
-        "lankapuutarha": "",
-        "lankakaisa": "",
+        "lankapuutarha": "Pullonvihreä",
+        "lankakaisa": "Bottle green heather",
         "paapo": "pullonvihreä",
-        "linnanrouva": "",
         "piipashop": "Pullonvihreä",
         "somikki": "1405 Pullonvihreä",
-        "denlykkeligesau": ""
+        "denlykkeligesau": "Bottle green heather"
       }
     }
   ],
-  "updated": "2026-12-26T04:09:29.963Z"
+  "updated": "2026-12-26T05:27:55.424Z"
 }
