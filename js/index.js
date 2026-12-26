@@ -213,14 +213,7 @@ const setupColorChanges = (pickers, type, locale) => {
     window.umami?.track('Color changed', { type, language: locale, picker, color })
   }
 
-  const form = document.querySelector('.colors-form')
-  const wrapper = form.closest('.color-picker-wrapper')
-
-  form.addEventListener('focusin', () => wrapper.removeAttribute('data-color-changed'))
-
-  form.addEventListener('change', ({ target }) => {
-    wrapper.setAttribute('data-color-changed', '')
-
+  document.querySelector('.colors-form').addEventListener('change', ({ target }) => {
     const url = new URL(window.location.href)
     pickers.forEach(({ key, id }) => url.searchParams.set(key, document.getElementById(id).value))
 
@@ -235,7 +228,7 @@ const setupColorChanges = (pickers, type, locale) => {
     updateHistory(isSameChange ? 'replaceState' : 'pushState', url)
     render(pickers, locale)
   })
-  
+
   addEventListener('popstate', event => {
     event.stopImmediatePropagation()
     settle()
@@ -243,6 +236,30 @@ const setupColorChanges = (pickers, type, locale) => {
   })
 
   addEventListener('pagehide', settle)
+}
+
+const setupHighlightToggle = () => {
+  const storageKey = 'show-highlights'
+  const toggle = document.getElementById('show-highlights')
+
+  const restore = () => {
+    try {
+      toggle.checked = localStorage.getItem(storageKey) === 'true'
+    } catch {
+      // Keep the current state
+    }
+  }
+
+  restore()
+  addEventListener('pageshow', restore)
+
+  toggle.addEventListener('change', () => {
+    try {
+      localStorage.setItem(storageKey, toggle.checked)
+    } catch {
+      // Nothing to do
+    }
+  })
 }
 
 const setupPattern = () => {
@@ -263,6 +280,7 @@ const setupPattern = () => {
   document.getElementById('cta-link').setAttribute('href', randomLinkHref)
 
   setupColorChanges(pickers, type, locale)
+  setupHighlightToggle()
 }
 
 setupPattern()

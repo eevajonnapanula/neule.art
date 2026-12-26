@@ -18,8 +18,8 @@ const shouldOutlineOnly = sections => {
     expect(outlinedSections($paths)).to.deep.equal([...sections].sort())
 
     $paths.toArray().forEach(path => {
-      const opacity = sections.length && !isOutlined(path) ? '0.25' : '1'
-      expect(getComputedStyle(path).opacity).to.equal(opacity)
+      const isFaded = Number(getComputedStyle(path).opacity) < 1
+      expect(isFaded).to.equal(sections.length > 0 && !isOutlined(path))
     })
   })
 }
@@ -102,7 +102,8 @@ describe('Sweater Simple', () => {
       .should('have.value', 'B3752E')
   })
 
-  it('highlights the sections of the focused color picker', () => {
+  it('highlights the sections of the focused color picker when highlights are on', () => {
+    cy.get('#show-highlights').check()
     const sections = {
       colorA: ['main', 'yoke12'],
       colorB: ['sleevePrimary', 'yoke1', 'yoke2', 'yoke4', 'yoke6', 'yoke8', 'yoke10'],
@@ -117,6 +118,38 @@ describe('Sweater Simple', () => {
 
     cy.focused().blur()
     shouldOutlineOnly([])
+  })
+
+  it('does not highlight sections by default or after highlights are turned off', () => {
+    cy.get('#show-highlights').should('not.be.checked')
+    cy.get('#colorD').focus()
+    shouldOutlineOnly([])
+
+    cy.get('#show-highlights').check()
+    cy.get('#colorD').focus()
+    shouldOutlineOnly(['yoke5', 'yoke9'])
+
+    cy.get('#show-highlights').uncheck()
+    cy.get('#colorD').focus()
+    shouldOutlineOnly([])
+  })
+
+  it('remembers the highlight setting when a new page is loaded', () => {
+    cy.get('#show-highlights').check()
+
+    cy.get('a').contains('Näytä satunnaiset värit').click()
+    cy.url().should('include', '?')
+    cy.get('#show-highlights').should('be.checked')
+    cy.get('#colorD').focus()
+    shouldOutlineOnly(['yoke5', 'yoke9'])
+
+    cy.get('a').contains('EN').click()
+    cy.url().should('include', '/en/')
+    cy.get('#show-highlights').should('be.checked')
+
+    cy.get('#show-highlights').uncheck()
+    cy.reload()
+    cy.get('#show-highlights').should('not.be.checked')
   })
 })
 
@@ -173,7 +206,8 @@ describe('Sweater Multicolor', () => {
       .should('have.value', '56595F')
   })
 
-  it('highlights the section of the focused color picker', () => {
+  it('highlights the section of the focused color picker when highlights are on', () => {
+    cy.get('#show-highlights').check()
     colorOptions.multipleColors.forEach(color => {
       cy.get(`#${color.identifier}`).focus()
       shouldOutlineOnly([color.queryKey])
@@ -304,14 +338,11 @@ describe('Changing colors without submitting the form', () => {
     shouldNotHaveReloaded()
   })
 
-  it('shows the whole shirt after a color is picked, until the next picker is focused', () => {
+  it('keeps the highlight after a color is picked when highlights are on', () => {
     visit(simple)
-    cy.get('#colorD').focus()
-    shouldOutlineOnly(['yoke5', 'yoke9'])
-
+    cy.get('#show-highlights').check()
     cy.get('#colorD').select('EE1313')
-    cy.focused().should('have.id', 'colorD')
-    shouldOutlineOnly([])
+    shouldOutlineOnly(['yoke5', 'yoke9'])
 
     cy.get('#colorA').focus()
     shouldOutlineOnly(['main', 'yoke12'])
