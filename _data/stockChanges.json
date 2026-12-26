@@ -17902,5 +17902,815 @@
     "store": "titityy",
     "date": "2026-12-24T04:31:58.893Z",
     "change": "deleted"
+  },
+  {
+    "code": "0085",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "0085",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "0005",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "0005",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "0051",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "0051",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "0053",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "0053",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "0054",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "0054",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "0056",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "0056",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "0058",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "0058",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "0059",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "0059",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "0086",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "0086",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "0867",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "0867",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1403",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1403",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1407",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1407",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "9434",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "9434",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1419",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1419",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1412",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1412",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1404",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1404",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1406",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1406",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "9431",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "9431",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "9427",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "9427",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "9419",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "9419",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1416",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1416",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1417",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1417",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1418",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1418",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "9421",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "9421",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "9426",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "9426",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "9432",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "9432",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "9423",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "9423",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1700",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1700",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1701",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1701",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1702",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1702",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1703",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1703",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1704",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1704",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1705",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1705",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1706",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1706",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1707",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1707",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "9418",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "9418",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1409",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1409",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1415",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1415",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1414",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1414",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "9420",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "9420",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "0057",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "0057",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "0052",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "0052",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1420",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1420",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1402",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1402",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1405",
+    "store": "lankakaisa",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "1405",
+    "store": "denlykkeligesau",
+    "date": "2026-12-26T05:24:43.162Z",
+    "change": "added"
+  },
+  {
+    "code": "0085",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "0005",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "0051",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "0053",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "0054",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "0056",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "0058",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "0059",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "0086",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "0867",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "1403",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "1407",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "9434",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "1419",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "1412",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "1404",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "1406",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "9431",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "9427",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "9419",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "1416",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "1417",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "1418",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "9421",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "9426",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "9432",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "9423",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "1700",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "1701",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "1702",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "1703",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "1704",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "1705",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "1706",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "1707",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "9418",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "1409",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "1415",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "1414",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "9420",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "0057",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "0052",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "1420",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "1402",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
+  },
+  {
+    "code": "1405",
+    "store": "lankapuutarha",
+    "date": "2026-12-26T05:42:20.010Z",
+    "change": "added"
   }
 ]

@@ -8,12 +8,7 @@ const colors = require('../_data/yarnColors.json')
 const colorCodes = colors.map(color => color.code)
 
 const axiosWithHeaders = url =>
-  axios.get(url, { headers: { 'Accept-Encoding': 'gzip,deflate,compress' } }).catch(function (error) {
-    console.log(error.toJSON())
-    return {
-      data: ""
-    }
-  })
+  axios.get(url, { headers: { 'Accept-Encoding': 'gzip,deflate,compress' }, timeout: 30000 })
 
 const getColorsSnurre = () => {
   return axiosWithHeaders('https://www.snurre.fi/products/istex-lettlopi?variant=37574035669144', {
@@ -35,35 +30,6 @@ const getColorsSnurre = () => {
 
     const stock = vals.map(variant => {
       return { available: variant.isAvailable, title: variant.name, code: variant.name.slice(0, 4) }
-    })
-
-    return stock
-  })
-}
-
-const getColorsMenita = () => {
-  return axiosWithHeaders('https://www.menita.fi/product/185/istex-lettlopi').then(data => {
-    const $ = cheerio.load(data.data)
-
-    const stockItems = $('.ProductForms')
-      .find('.Checks')
-      .children()
-      .toArray()
-      .map(val => $(val).text())
-
-    let items = []
-    const chunkSize = 2
-
-    for (let i = 0; i < stockItems.length; i += chunkSize) {
-      items.push(stockItems.slice(i, i + chunkSize))
-    }
-
-    const stock = items.map(item => {
-      return {
-        code: item[0].slice(0, 4),
-        available: item[1] == 'Varastossa',
-        title: item[0].slice(5)
-      }
     })
 
     return stock
@@ -104,24 +70,26 @@ const getColorsLankapuutarha = () => {
     data => {
       const $ = cheerio.load(data.data)
 
-      const json = $('.variant-input > input')
+      // The structured product data lists every color with its availability
+      const product = $('script[type="application/ld+json"]')
         .toArray()
-        .map(val => {
-          const value = $(val)
+        .map(val => JSON.parse($(val).text()))
+        .find(item => item['@type'] === 'ProductGroup')
+
+      if (!product) return []
+
+      return product.hasVariant
+        .map(variant => {
+          // Names are like "Lettlopi - Musta (0059)", sometimes without the parentheses
+          const code = variant.name.match(/\d{4}/)
 
           return {
-            title: value.attr('value'),
-            available: !value.hasClass('disabled')
+            title: variant.name.replace('Lettlopi - ', '').replace(/\(?\d{4}\)?/, '').trim(),
+            code: code && code[0],
+            available: variant.offers.availability.endsWith('/InStock')
           }
         })
-
-      return json.map(variant => {
-        return {
-          code: variant.title.match(/\d+/)[0],
-          title: variant.title.match(/\D+/)[0].trim().replace('(', ''),
-          available: variant.available
-        }
-      })
+        .filter(item => item.code)
     }
   )
 }
@@ -134,15 +102,16 @@ const getColorsLankakaisa = () => {
       .toArray()
       .map(val => {
         const value = $(val)
-        const title = value.find('h3').text().trim()
+        const title = value.find('.ListProductName').text().trim()
         const titleText = title.match(/(\D)/g)
-        const availability = value.find('dt').text().trim()
+        const availability = value.find('dt.StorageInfo').text().trim()
+        const quantity = parseInt(value.find('dd.StorageInfo').text(), 10)
         const code = title.match(/\d{5}/)
 
         return {
           title: titleText && titleText.join('').replaceAll(',', '').replace('€', '').trim(),
           code: code && code[0].slice(1),
-          available: availability && availability.includes('Varastossa')
+          available: availability.includes('Varastossa') && quantity !== 0
         }
       })
       .filter(item => item.code)
@@ -167,26 +136,6 @@ const getColorsPaapo = () => {
           title,
           available,
           code
-        }
-      })
-
-    return json
-  })
-}
-
-const getColorsLinnanrouva = () => {
-  return axiosWithHeaders('https://linnanrouva.myshopify.com/products/istex-lettlopi-50-g').then(data => {
-    const $ = cheerio.load(data.data)
-
-    const json = $('select')
-      .children()
-      .toArray()
-      .map(val => $(val).text().trim().split(' - ')[0])
-      .map(val => {
-        return {
-          code: val.slice(0, 4),
-          available: true,
-          title: val.slice(5)
         }
       })
 
@@ -250,21 +199,30 @@ const getColorsSomikki = async () => {
 }
 
 const getColorsDenLykkeligeSau = async () => {
-  return axiosWithHeaders('https://denlykkeligesau.no/categories/lettlopi').then(data => {
+  return axiosWithHeaders('https://denlykkeligesau.no/products/lettlopi-white-0051').then(data => {
     const $ = cheerio.load(data.data)
 
-    return $('.product-box-wrapper .product_box_title_row.text-center')
+    const quantities = {}
+    $('[data-stock-attribute]')
+      .toArray()
+      .forEach(val => {
+        const variantId = $(val).attr('data-stock-attribute').split('-')[1]
+        quantities[variantId] = Number($(val).attr('data-quantity-in-stock'))
+      })
+
+    return $('#add2cart option')
       .toArray()
       .map(val => {
-        const text = $(val).text().trim().slice(9)
-        const code = text.match(/\d{4}/)[0]
+        const text = $(val).text().trim()
+        const code = text.match(/\d{4}$/)
 
         return {
-          title: text.slice(0, text.length - 5).trim(),
-          code: code,
-          available: true
+          title: text.slice(0, -4).trim(),
+          code: code && code[0],
+          available: quantities[$(val).attr('value')] > 0
         }
       })
+      .filter(item => item.code)
   })
 }
 
@@ -287,27 +245,51 @@ const findOrEmpty = (arr, code) => {
   return arr.find(item => item.code === code) || { title: '', available: false, code }
 }
 
+const getPreviousColors = store =>
+  prevStock.stock.map(item => ({
+    code: item.code,
+    title: item.titles[store] || '',
+    available: item.availability[store] || false
+  }))
+
+// If a store can't be read, keep its previous stock so that one failure doesn't
+// break the whole update or make every color look sold out.
+const getColorsOrPrevious = async (store, getColors, failedStores) => {
+  try {
+    const storeColors = await getColors()
+    if (!storeColors.length) throw new Error('no colors found on the page')
+    return storeColors
+  } catch (error) {
+    console.warn(`Could not update ${store}, keeping its previous stock: ${error.message}`)
+    failedStores.push(store)
+    return getPreviousColors(store)
+  }
+}
+
+const reportFailedStores = failedStores => {
+  if (failedStores.length && process.env.GITHUB_OUTPUT) {
+    fs.appendFileSync(process.env.GITHUB_OUTPUT, `failed_stores=${failedStores.join(', ')}\n`)
+  }
+}
+
 const writeStockFile = async () => {
-  const titityy = await getColorsTitityy()
-  const snurre = await getColorsSnurre()
-  const menita = await getColorsMenita()
-  const lankapuutarha = await getColorsLankapuutarha()
-  const lankakaisa = await getColorsLankakaisa()
-  const paapo = await getColorsPaapo()
-  const linnanrouva = await getColorsLinnanrouva()
-  const piipashop = await getColorsPiipashop()
-  const somikki = await getColorsSomikki()
-  const denlykkeligesau = await getColorsDenLykkeligeSau()
+  const failedStores = []
+  const titityy = await getColorsOrPrevious('titityy', getColorsTitityy, failedStores)
+  const snurre = await getColorsOrPrevious('snurre', getColorsSnurre, failedStores)
+  const lankapuutarha = await getColorsOrPrevious('lankapuutarha', getColorsLankapuutarha, failedStores)
+  const lankakaisa = await getColorsOrPrevious('lankakaisa', getColorsLankakaisa, failedStores)
+  const paapo = await getColorsOrPrevious('paapo', getColorsPaapo, failedStores)
+  const piipashop = await getColorsOrPrevious('piipashop', getColorsPiipashop, failedStores)
+  const somikki = await getColorsOrPrevious('somikki', getColorsSomikki, failedStores)
+  const denlykkeligesau = await getColorsOrPrevious('denlykkeligesau', getColorsDenLykkeligeSau, failedStores)
 
   const codes = Array.from(
     new Set(
       [
         ...titityy,
         ...snurre,
-        ...menita,
         ...lankapuutarha,
         ...paapo,
-        ...linnanrouva,
         ...piipashop,
         ...somikki,
         ...denlykkeligesau
@@ -318,12 +300,10 @@ const writeStockFile = async () => {
   const stock = codes
     .map(code => {
       const snurreStock = findOrEmpty(snurre, code)
-      const menitaStock = findOrEmpty(menita, code)
       const titityyStock = findOrEmpty(titityy, code)
       const lankapuutarhaStock = findOrEmpty(lankapuutarha, code)
       const lankakaisaStock = findOrEmpty(lankakaisa, code)
       const paapoStock = findOrEmpty(paapo, code)
-      const linnanrouvaStock = findOrEmpty(linnanrouva, code)
       const piipashopStock = findOrEmpty(piipashop, code)
       const somikkiStock = findOrEmpty(somikki, code)
       const denlykkeligesauStock = findOrEmpty(denlykkeligesau, code)
@@ -332,24 +312,20 @@ const writeStockFile = async () => {
         code,
         availability: {
           snurre: snurreStock.available || false,
-          menita: menitaStock.available || false,
           titityy: titityyStock.available || false,
           lankapuutarha: lankapuutarhaStock.available || false,
           lankakaisa: lankakaisaStock.available || false,
           paapo: paapoStock.available || false,
-          linnanrouva: linnanrouvaStock.available || false,
           piipashop: piipashopStock.available || false,
           somikki: somikkiStock.available || false,
           denlykkeligesau: denlykkeligesauStock.available || false
         },
         titles: {
           snurre: snurreStock.title.trim() || '',
-          menita: menitaStock.title.trim() || '',
           titityy: titityyStock.title.trim() || '',
-          lankapuutarha: lankapuutarhaStock.title.trim() || '',
+          lankapuutarha: lankapuutarhaStock.title.trim(),
           lankakaisa: lankakaisaStock.title.trim(),
           paapo: paapoStock.title.trim(),
-          linnanrouva: linnanrouvaStock.title.trim(),
           piipashop: piipashopStock.title.trim(),
           somikki: somikkiStock.title.trim(),
           denlykkeligesau: denlykkeligesauStock.title.trim()
@@ -387,12 +363,14 @@ const writeStockFile = async () => {
     if (err) throw err
     console.log('Stock update written to file')
   })
+
+  reportFailedStores(failedStores)
 }
 
-writeStockFile()
+if (require.main === module) {
+  writeStockFile()
+}
 
 module.exports = {
-  getColorsSnurre,
-  getColorsMenita,
   writeStockFile
 }

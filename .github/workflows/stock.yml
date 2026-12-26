@@ -19,6 +19,7 @@ jobs:
       - run: npm install
 
       - name: Update stock
+        id: stock
         run: npm run updateStock
       - name: Commit changes
         run: |
@@ -27,3 +28,11 @@ jobs:
           git add .
           git commit -a -m "Update stock"
           git push origin main
+      # Runs after the commit, so the update is saved but the failed run sends a notification
+      - name: Notify about stores that could not be updated
+        if: steps.stock.outputs.failed_stores != ''
+        env:
+          FAILED_STORES: ${{ steps.stock.outputs.failed_stores }}
+        run: |
+          echo "::error::Could not update: $FAILED_STORES. Their previous stock was kept."
+          exit 1
