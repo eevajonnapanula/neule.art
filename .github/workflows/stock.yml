@@ -23,7 +23,7 @@ jobs:
         run: npm run updateStock
       - name: Commit changes
         run: |
-          git config --global user.email "updater-bot"
+          git config --global user.email "ci@eevis.codes"
           git config --global user.name "updater-bot"
           git add .
           git commit -a -m "Update stock"

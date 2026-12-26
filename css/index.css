@@ -359,3 +359,135 @@ section {
   align-content: center;
   margin-top: 2rem;
 }
+
+.highlight-toggle {
+  display: none;
+}
+
+@supports selector(:has(*)) {
+  .highlight-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+}
+
+.highlight-toggle > label {
+  cursor: pointer;
+}
+
+#show-highlights {
+  appearance: none;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 3.25rem;
+  height: 1.75rem;
+  margin: 0.1rem 0 0;
+  padding: 0.2rem;
+  border-radius: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+#show-highlights::before {
+  content: '';
+  display: block;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 50%;
+  background-color: var(--c-primary);
+  transition:
+    transform 0.2s,
+    background-color 0.2s;
+}
+
+#show-highlights:checked {
+  background-color: var(--c-primary);
+}
+
+#show-highlights:checked::before {
+  background-color: var(--c-background);
+  transform: translateX(1.5rem);
+}
+
+@media (forced-colors: active) {
+  #show-highlights {
+    appearance: auto;
+    width: 1.5rem;
+  }
+
+  #show-highlights::before {
+    content: none;
+  }
+}
+
+.shirt [data-section] {
+  transition: opacity 0.2s;
+}
+
+.color-picker-wrapper:has(#show-highlights:checked):has(.colors-form select:focus) .shirt [data-section] {
+  opacity: 0.05;
+}
+
+.color-picker-wrapper:has(#show-highlights:checked):has(select[name='a']:focus)
+  .shirt
+  :is([data-section='main'], [data-section='yoke12']),
+.color-picker-wrapper:has(#show-highlights:checked):has(select[name='b']:focus)
+  .shirt
+  :is(
+    [data-section='sleevePrimary'],
+    [data-section='yoke1'],
+    [data-section='yoke2'],
+    [data-section='yoke4'],
+    [data-section='yoke6'],
+    [data-section='yoke8'],
+    [data-section='yoke10']
+  ),
+.color-picker-wrapper:has(#show-highlights:checked):has(select[name='c']:focus)
+  .shirt
+  :is([data-section='sleeveSecondary'], [data-section='yoke3'], [data-section='yoke7'], [data-section='yoke11']),
+.color-picker-wrapper:has(#show-highlights:checked):has(select[name='d']:focus)
+  .shirt
+  :is([data-section='yoke5'], [data-section='yoke9']),
+.color-picker-wrapper:has(#show-highlights:checked):has(#main-color:focus) .shirt [data-section='main'],
+.color-picker-wrapper:has(#show-highlights:checked):has(#sleeve-primary:focus) .shirt [data-section='sleevePrimary'],
+.color-picker-wrapper:has(#show-highlights:checked):has(#sleeve-secondary:focus)
+  .shirt
+  [data-section='sleeveSecondary'],
+.color-picker-wrapper:has(#show-highlights:checked):has(#yoke1:focus) .shirt [data-section='yoke1'],
+.color-picker-wrapper:has(#show-highlights:checked):has(#yoke2:focus) .shirt [data-section='yoke2'],
+.color-picker-wrapper:has(#show-highlights:checked):has(#yoke3:focus) .shirt [data-section='yoke3'],
+.color-picker-wrapper:has(#show-highlights:checked):has(#yoke4:focus) .shirt [data-section='yoke4'],
+.color-picker-wrapper:has(#show-highlights:checked):has(#yoke5:focus) .shirt [data-section='yoke5'],
+.color-picker-wrapper:has(#show-highlights:checked):has(#yoke6:focus) .shirt [data-section='yoke6'],
+.color-picker-wrapper:has(#show-highlights:checked):has(#yoke7:focus) .shirt [data-section='yoke7'],
+.color-picker-wrapper:has(#show-highlights:checked):has(#yoke8:focus) .shirt [data-section='yoke8'],
+.color-picker-wrapper:has(#show-highlights:checked):has(#yoke9:focus) .shirt [data-section='yoke9'],
+.color-picker-wrapper:has(#show-highlights:checked):has(#yoke10:focus) .shirt [data-section='yoke10'],
+.color-picker-wrapper:has(#show-highlights:checked):has(#yoke11:focus) .shirt [data-section='yoke11'],
+.color-picker-wrapper:has(#show-highlights:checked):has(#yoke12:focus) .shirt [data-section='yoke12'] {
+  opacity: 1;
+  stroke: var(--c-text);
+  stroke-width: 9px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #show-highlights,
+  #show-highlights::before,
+  .shirt [data-section] {
+    transition: none;
+  }
+}
+
+@media (width >= 50rem) {
+  .color-picker-wrapper > :has(> .shirt) {
+    position: sticky;
+    top: 1rem;
+    align-self: flex-start;
+  }
+
+  .color-picker-wrapper .shirt {
+    max-height: calc(100vh - 7rem);
+  }
+}

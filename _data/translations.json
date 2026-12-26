@@ -8,6 +8,7 @@
     "header": { "siteTitle": "Etusivulle", "languages": "kielet", "main": "päävalikko", "about": "Tietoja" },
     "visuallyHiddenText": "Kuva villapaidasta seuraavilla lankaväreillä (ensimmäisenä pääväri)",
     "randomColors": "Näytä satunnaiset värit",
+    "showHighlights": "Korosta valittu väri",
     "yarnAvailability": {
       "availableIn": "Saatavilla",
       "notAvailable": "Ei saatavilla kaupoissa "
@@ -55,6 +56,7 @@
     "header": { "siteTitle": "Home", "languages": "languages", "main": "main navigation", "about": "About" },
     "visuallyHiddenText": "Image of a sweater with the following colors (first main color)",
     "randomColors": "Show random colors",
+    "showHighlights": "Highlight the selected color",
     "yarnAvailability": {
       "availableIn": "Available in",
       "notAvailable": "Not available in "
@@ -102,6 +104,7 @@
     "header": { "siteTitle": "Hjem", "languages": "språk", "main": "Hoved navigering", "about": "Om" },
     "visuallyHiddenText": "Bilde av genser med følgende farger ( første er bunnfarge)",
     "randomColors": "Vis tilfeldige farger",
+    "showHighlights": "Uthev valgt farge",
     "yarnAvailability": {
       "availableIn": "Tilgjengelig i ",
       "notAvailable": "Ikke tilgjengelig i "

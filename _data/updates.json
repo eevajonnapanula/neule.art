@@ -1,12 +1,12 @@
 {
   "en": [
     {
-      "title": "Removed Menita and Lasimäen Linnanrouva",
+      "title": "Colors can now be changed dynamically",
       "datetime": "2026-12-26",
       "items": [
-        "Removed Menita because the store went bankrupt.",
-        "Removed Lasimäen Linnanrouva as the web store is closed."
-      ]
+        "The colors of the sweater now update right away when you change a color.",
+        "You can now also highlight the parts of the sweater that use the color you're selecting. Turn it on with the 'Highlight the selected color' toggle.",
+        "Two removals from the listed yarn stores: Menita because the store went bankrupt, and Lasimäen Linnanrouva as the web store is not currently in operation."      ]
     },
     {
       "title": "Neule.art has now Norwegian translations!",
@@ -163,11 +163,12 @@
   ],
   "fi": [    
     {
-      "title": "Menitan ja Lasimäen Linnanrouvan poisto",
+      "title": "Värin dynaaminen valinta on nyt mahdollinen",
       "datetime": "2026-12-26",
       "items": [
-        "Menitan mentyä konkurssiin, on se poistettu listalta.",
-        "Lisäksi Lasimäen Linnanrouvan verkkokauppa on alhaalla, joten se on myös poistettu listalta."
+        "Neuleen värit päivittyvät nyt heti, kun vaihdat väriä.",
+        "Voit nyt myös korostaa neuleesta ne kohdat, joissa valitsemaasi väriä käytetään. Korostuksen saa päälle 'Korosta valittu väri' -valinnasta.",
+        "Lisäksi kaksi kauppaa on poistettu listalta: Menita konkurssin takia, sekä Lasimäen Linnanrouva verkkokaupan toimimattomuuden takia."
       ]
     },
     {

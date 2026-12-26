@@ -213,6 +213,14 @@ module.exports = function (eleventyConfig) {
     return translations[locale].riddariInfo
   })
 
+  eleventyConfig.addShortcode('highlightToggle', function (locale) {
+    return `
+      <div class="highlight-toggle">
+        <input type="checkbox" role="switch" id="show-highlights" />
+        <label for="show-highlights">${translations[locale].showHighlights}</label>
+      </div>`
+  })
+
   eleventyConfig.addShortcode('stockChanges', function () {
     return JSON.stringify(stockChanges)
   })
