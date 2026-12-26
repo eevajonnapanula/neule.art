@@ -364,12 +364,14 @@ section {
   transition: opacity 0.2s;
 }
 
-.color-picker-wrapper:has(.colors-form select:focus) .shirt [data-section] {
+.color-picker-wrapper:not([data-color-changed]):has(.colors-form select:focus) .shirt [data-section] {
   opacity: 0.25;
 }
 
-.color-picker-wrapper:has(select[name='a']:focus) .shirt :is([data-section='main'], [data-section='yoke12']),
-.color-picker-wrapper:has(select[name='b']:focus)
+.color-picker-wrapper:not([data-color-changed]):has(select[name='a']:focus)
+  .shirt
+  :is([data-section='main'], [data-section='yoke12']),
+.color-picker-wrapper:not([data-color-changed]):has(select[name='b']:focus)
   .shirt
   :is(
     [data-section='sleevePrimary'],
@@ -380,28 +382,30 @@ section {
     [data-section='yoke8'],
     [data-section='yoke10']
   ),
-.color-picker-wrapper:has(select[name='c']:focus)
+.color-picker-wrapper:not([data-color-changed]):has(select[name='c']:focus)
   .shirt
   :is([data-section='sleeveSecondary'], [data-section='yoke3'], [data-section='yoke7'], [data-section='yoke11']),
-.color-picker-wrapper:has(select[name='d']:focus) .shirt :is([data-section='yoke5'], [data-section='yoke9']),
-.color-picker-wrapper:has(#main-color:focus) .shirt [data-section='main'],
-.color-picker-wrapper:has(#sleeve-primary:focus) .shirt [data-section='sleevePrimary'],
-.color-picker-wrapper:has(#sleeve-secondary:focus) .shirt [data-section='sleeveSecondary'],
-.color-picker-wrapper:has(#yoke1:focus) .shirt [data-section='yoke1'],
-.color-picker-wrapper:has(#yoke2:focus) .shirt [data-section='yoke2'],
-.color-picker-wrapper:has(#yoke3:focus) .shirt [data-section='yoke3'],
-.color-picker-wrapper:has(#yoke4:focus) .shirt [data-section='yoke4'],
-.color-picker-wrapper:has(#yoke5:focus) .shirt [data-section='yoke5'],
-.color-picker-wrapper:has(#yoke6:focus) .shirt [data-section='yoke6'],
-.color-picker-wrapper:has(#yoke7:focus) .shirt [data-section='yoke7'],
-.color-picker-wrapper:has(#yoke8:focus) .shirt [data-section='yoke8'],
-.color-picker-wrapper:has(#yoke9:focus) .shirt [data-section='yoke9'],
-.color-picker-wrapper:has(#yoke10:focus) .shirt [data-section='yoke10'],
-.color-picker-wrapper:has(#yoke11:focus) .shirt [data-section='yoke11'],
-.color-picker-wrapper:has(#yoke12:focus) .shirt [data-section='yoke12'] {
+.color-picker-wrapper:not([data-color-changed]):has(select[name='d']:focus)
+  .shirt
+  :is([data-section='yoke5'], [data-section='yoke9']),
+.color-picker-wrapper:not([data-color-changed]):has(#main-color:focus) .shirt [data-section='main'],
+.color-picker-wrapper:not([data-color-changed]):has(#sleeve-primary:focus) .shirt [data-section='sleevePrimary'],
+.color-picker-wrapper:not([data-color-changed]):has(#sleeve-secondary:focus) .shirt [data-section='sleeveSecondary'],
+.color-picker-wrapper:not([data-color-changed]):has(#yoke1:focus) .shirt [data-section='yoke1'],
+.color-picker-wrapper:not([data-color-changed]):has(#yoke2:focus) .shirt [data-section='yoke2'],
+.color-picker-wrapper:not([data-color-changed]):has(#yoke3:focus) .shirt [data-section='yoke3'],
+.color-picker-wrapper:not([data-color-changed]):has(#yoke4:focus) .shirt [data-section='yoke4'],
+.color-picker-wrapper:not([data-color-changed]):has(#yoke5:focus) .shirt [data-section='yoke5'],
+.color-picker-wrapper:not([data-color-changed]):has(#yoke6:focus) .shirt [data-section='yoke6'],
+.color-picker-wrapper:not([data-color-changed]):has(#yoke7:focus) .shirt [data-section='yoke7'],
+.color-picker-wrapper:not([data-color-changed]):has(#yoke8:focus) .shirt [data-section='yoke8'],
+.color-picker-wrapper:not([data-color-changed]):has(#yoke9:focus) .shirt [data-section='yoke9'],
+.color-picker-wrapper:not([data-color-changed]):has(#yoke10:focus) .shirt [data-section='yoke10'],
+.color-picker-wrapper:not([data-color-changed]):has(#yoke11:focus) .shirt [data-section='yoke11'],
+.color-picker-wrapper:not([data-color-changed]):has(#yoke12:focus) .shirt [data-section='yoke12'] {
   opacity: 1;
   stroke: var(--c-text);
-  stroke-width: 9px; 
+  stroke-width: 9px;
 }
 
 @media (prefers-reduced-motion: reduce) {

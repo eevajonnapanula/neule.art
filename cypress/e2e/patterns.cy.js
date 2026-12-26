@@ -183,3 +183,144 @@ describe('Sweater Multicolor', () => {
     shouldOutlineOnly([])
   })
 })
+
+describe('Changing colors without submitting the form', () => {
+  const simple = '/en/patterns/sweaters/simple/'
+  const multicolor = '/en/patterns/sweaters/multicolor/'
+
+  const toRgb = hex =>
+    `rgb(${hex
+      .match(/../g)
+      .map(part => parseInt(part, 16))
+      .join(', ')})`
+
+  const shouldHaveFill = (section, hex) => {
+    cy.get(`.shirt [data-section="${section}"]`).each($path => {
+      cy.wrap($path).should('have.css', 'fill', toRgb(hex))
+    })
+  }
+
+  const shouldHaveParam = (key, value) => {
+    cy.location('search').should(search => {
+      expect(new URLSearchParams(search).get(key)).to.equal(value)
+    })
+  }
+
+  // Block the real analytics script, and mark the window to notice page reloads
+  const visit = (url, umami) => {
+    cy.intercept('https://eu.umami.is/**', { statusCode: 204 })
+    cy.visit(url, {
+      onBeforeLoad: win => {
+        win.notReloaded = true
+        if (umami) win.umami = umami
+      }
+    })
+  }
+
+  const shouldNotHaveReloaded = () => cy.window().its('notReloaded').should('equal', true)
+
+  it('updates everything in the simple pattern', () => {
+    visit(simple)
+    cy.get('#DC7633').should('be.visible')
+    cy.get('#colorC').select('EE1313')
+
+    const sections = ['sleeveSecondary', 'yoke3', 'yoke7', 'yoke11']
+    sections.forEach(section => shouldHaveFill(section, 'EE1313'))
+    shouldHaveFill('main', '000000')
+    cy.location('search').should('equal', '?a=000000&b=037C79&c=EE1313&d=AED6F1')
+    cy.get('#shirt-visually-hidden-text').should('contain', 'black, lagoon, crimson red, heaven blue')
+    cy.get('#EE1313').should('be.visible')
+    cy.get('#DC7633').should('not.be.visible')
+    cy.get('#switch-locale-fi').should(
+      'have.attr',
+      'href',
+      '/fi/patterns/sweaters/simple/?a=000000&b=037C79&c=EE1313&d=AED6F1'
+    )
+    shouldNotHaveReloaded()
+  })
+
+  it('updates every picker in the multicolor pattern', () => {
+    visit(multicolor)
+    colorOptions.multipleColors.forEach(color => {
+      cy.get(`#${color.identifier}`).select('9DDB13')
+      shouldHaveFill(color.queryKey, '9DDB13')
+      shouldHaveParam(color.queryKey, '9DDB13')
+    })
+    cy.get('.yarn-availability-list > li:visible').should('have.length', 1)
+    shouldNotHaveReloaded()
+  })
+
+  it('keeps a color listed while another picker still uses it', () => {
+    visit(`${simple}?a=EE1313&b=EE1313&c=DC7633&d=AED6F1`)
+    cy.get('#colorA').select('000000')
+    cy.get('#EE1313').should('be.visible')
+    cy.get('#colorB').select('000000')
+    cy.get('#EE1313').should('not.be.visible')
+  })
+
+  it('restores colors with back and forward', () => {
+    visit(simple)
+    cy.get('#colorA').select('EE1313')
+    cy.get('#colorD').select('FEFEFE')
+
+    cy.go('back')
+    cy.get('#colorD').should('have.value', 'AED6F1')
+    shouldHaveFill('yoke5', 'AED6F1')
+    shouldHaveFill('main', 'EE1313')
+    shouldHaveParam('d', 'AED6F1')
+
+    cy.go('back')
+    cy.location('search').should('be.empty')
+    cy.get('#colorA').should('have.value', '000000')
+    shouldHaveFill('main', '000000')
+
+    cy.go('forward')
+    cy.get('#colorA').should('have.value', 'EE1313')
+    shouldHaveFill('main', 'EE1313')
+    shouldNotHaveReloaded()
+  })
+
+  it('treats quick changes to one picker as one change', () => {
+    const track = cy.stub()
+    visit(simple, { track })
+    cy.clock()
+    cy.get('#colorA').select('EE1313')
+    cy.get('#colorA').select('FEFEFE')
+    cy.get('#colorA').select('2E6592')
+    cy.wrap(track).should('not.have.been.called')
+    cy.tick(1000)
+    cy.wrap(track).should('have.been.calledOnceWithExactly', 'Color changed', {
+      type: 'simple',
+      language: 'en',
+      picker: 'a',
+      color: '2E6592'
+    })
+
+    cy.get('#colorA').select('890808')
+    cy.go('back')
+    cy.get('#colorA').should('have.value', '2E6592')
+    cy.go('back')
+    cy.get('#colorA').should('have.value', '000000')
+    shouldNotHaveReloaded()
+  })
+
+  it('shows the whole shirt after a color is picked, until the next picker is focused', () => {
+    visit(simple)
+    cy.get('#colorD').focus()
+    shouldOutlineOnly(['yoke5', 'yoke9'])
+
+    cy.get('#colorD').select('EE1313')
+    cy.focused().should('have.id', 'colorD')
+    shouldOutlineOnly([])
+
+    cy.get('#colorA').focus()
+    shouldOutlineOnly(['main', 'yoke12'])
+  })
+
+  it('uses the default for an unknown color in the URL', () => {
+    visit(`${simple}?a=nonsense&b=EE1313`)
+    cy.get('#colorA').should('have.value', '000000')
+    shouldHaveFill('main', '000000')
+    shouldHaveFill('yoke1', 'EE1313')
+  })
+})
