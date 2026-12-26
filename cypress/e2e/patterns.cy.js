@@ -1,6 +1,29 @@
 const colorOptions = require('../../_data/colorOptions.json')
 const translations = require('../../_data/translations.json')
 
+const outlinedSections = $paths =>
+  [
+    ...new Set(
+      $paths
+        .toArray()
+        .filter(isOutlined)
+        .map(path => path.dataset.section)
+    )
+  ].sort()
+
+const isOutlined = path => getComputedStyle(path).stroke !== 'none'
+
+const shouldOutlineOnly = sections => {
+  cy.get('.shirt [data-section]').should($paths => {
+    expect(outlinedSections($paths)).to.deep.equal([...sections].sort())
+
+    $paths.toArray().forEach(path => {
+      const opacity = sections.length && !isOutlined(path) ? '0.25' : '1'
+      expect(getComputedStyle(path).opacity).to.equal(opacity)
+    })
+  })
+}
+
 describe('Sweater Simple', () => {
   beforeEach(() => {
     cy.visit('/fi/patterns/sweaters/simple')
@@ -78,6 +101,23 @@ describe('Sweater Simple', () => {
       })
       .should('have.value', 'B3752E')
   })
+
+  it('highlights the sections of the focused color picker', () => {
+    const sections = {
+      colorA: ['main', 'yoke12'],
+      colorB: ['sleevePrimary', 'yoke1', 'yoke2', 'yoke4', 'yoke6', 'yoke8', 'yoke10'],
+      colorC: ['sleeveSecondary', 'yoke3', 'yoke7', 'yoke11'],
+      colorD: ['yoke5', 'yoke9']
+    }
+
+    Object.entries(sections).forEach(([id, expected]) => {
+      cy.get(`#${id}`).focus()
+      shouldOutlineOnly(expected)
+    })
+
+    cy.focused().blur()
+    shouldOutlineOnly([])
+  })
 })
 
 describe('Sweater Multicolor', () => {
@@ -131,5 +171,15 @@ describe('Sweater Multicolor', () => {
         $select.children().find('[selected]')
       })
       .should('have.value', '56595F')
+  })
+
+  it('highlights the section of the focused color picker', () => {
+    colorOptions.multipleColors.forEach(color => {
+      cy.get(`#${color.identifier}`).focus()
+      shouldOutlineOnly([color.queryKey])
+    })
+
+    cy.focused().blur()
+    shouldOutlineOnly([])
   })
 })
