@@ -1,0 +1,80 @@
+name: Instagram drafts
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run: only generate the pictures and captions'
+        type: boolean
+        default: false
+      colors:
+        description: 'Four yarn color names or codes, main color first, e.g. "black, lagoon, apricot, 0051". Random if empty.'
+        type: string
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram
+
+env:
+  COLORS: ${{ inputs.colors }}
+
+jobs:
+  create-drafts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          # Full history, so that the drafts commit can be rebased onto a newer main
+          fetch-depth: 0
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24.x'
+      - run: npm ci
+        env:
+          CYPRESS_INSTALL_BINARY: 0
+
+      - name: Generate pictures
+        if: ${{ inputs.dry_run }}
+        run: npm run publishInstagram -- --dry-run --colors="$COLORS"
+      - name: Create drafts in Buffer
+        if: ${{ !inputs.dry_run }}
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: npm run publishInstagram -- --colors="$COLORS"
+
+      - name: Save pictures and captions
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: instagram
+          path: |
+            _instagram/
+            _data/instagramPosts.json
+          if-no-files-found: ignore
+      # Runs also after a failure, so that the drafts already created are not created again
+      - name: Commit created drafts
+        if: always()
+        run: |
+          if git diff --quiet -- _data/instagramPosts.json; then
+            echo "Nothing to commit"
+            exit 0
+          fi
+          git config user.email "updater-bot"
+          git config user.name "updater-bot"
+          git add _data/instagramPosts.json
+          git commit -m "Update Instagram posts"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin main; then
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "Push attempt $attempt failed, retrying"
+            sleep $((attempt * 5))
+          done
+          echo "::error file=_data/instagramPosts.json::Drafts were created in Buffer but could not be recorded on main. Commit the instagramPosts.json from the 'instagram' artifact to main before running this workflow again, or the drafts will be created twice."
+          exit 1

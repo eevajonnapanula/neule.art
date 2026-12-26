@@ -12,7 +12,8 @@
     "eslint": "eslint",
     "stylelint": "stylelint **/**.css",
     "lint": "npm run eslint && npm run stylelint",
-    "updateStock": "node ./helpers/getColors.js"
+    "updateStock": "node ./helpers/getColors.js",
+    "publishInstagram": "node ./helpers/instagram/publish.js"
   },
   "repository": {
     "type": "git",
@@ -30,6 +31,7 @@
     "@double-great/stylelint-a11y": "^3.5.0",
     "@eslint/eslintrc": "^3.3.5",
     "@eslint/js": "^10.0.1",
+    "@fontsource/roboto": "^6.0.0",
     "axe-core": "^4.14.1",
     "axios": "^1.7.4",
     "cheerio": "^1.2.0",
@@ -43,6 +45,7 @@
     "globals": "^17.15.1",
     "node-fetch": "^2.7.0",
     "prettier": "^3.10.3",
+    "puppeteer-core": "^26.3.0",
     "stylelint": "^18.3.0",
     "stylelint-config-standard": "^41.1.0",
     "stylelint-prettier": "^5.1.0"
