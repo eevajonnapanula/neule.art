@@ -43,6 +43,9 @@ const getRiddari = (
 </svg>`
 }
 
+const getFourColorRiddari = (a, b, c, d) => getRiddari(a, b, c, b, b, c, b, d, b, c, b, d, b, c, a)
+
 module.exports = {
-  getRiddari
+  getRiddari,
+  getFourColorRiddari
 }

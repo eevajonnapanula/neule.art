@@ -1,6 +1,6 @@
 const { format } = require('date-fns')
 
-const { getRiddari } = require('./helpers/getShirt')
+const { getRiddari, getFourColorRiddari } = require('./helpers/getShirt')
 const { getRandomColors } = require('./helpers/getRandomColors')
 const { parseColors, parseAllColors } = require('./helpers/getAvailableColors')
 const { adjustColor } = require('./helpers/adjustColor')
@@ -20,7 +20,7 @@ module.exports = function (eleventyConfig) {
   })
 
   eleventyConfig.addShortcode('riddari', function (a, b, c, d) {
-    return getRiddari(a, b, c, b, b, c, b, d, b, c, b, d, b, c, a)
+    return getFourColorRiddari(a, b, c, d)
   })
 
   eleventyConfig.addShortcode(
