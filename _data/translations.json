@@ -17,6 +17,7 @@
       "title": "Léttlopin värit",
       "showOnlyAvailable": "Näytä vain valituissa lankakaupoissa saatavilla olevat"
     },
+    "storeUpdates": "Tiedot haettu kaupoista",
     "breadcrumbs": "Murupolku",
     "fourColorTexts": {
       "a": "A (pääväri)",
@@ -65,6 +66,7 @@
       "title": "Léttlopi Colors",
       "showOnlyAvailable": "Show only available colors in selected stores"
     },
+    "storeUpdates": "Data fetched from stores",
     "breadcrumbs": "Breadcrumbs",
     "fourColorTexts": {
       "a": "A (main color)",
@@ -113,6 +115,7 @@
       "title": "Léttlopi farger",
       "showOnlyAvailable": "Vis kun farger som er tilgjengelig i utvalgte butikker"
     },
+    "storeUpdates": "Data hentet fra butikker",
     "breadcrumbs": "Brødsmuler",
     "fourColorTexts": {
       "a": "A (Bunnfarge)",

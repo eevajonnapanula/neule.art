@@ -1,4 +1,5 @@
 const yarns = require('../../_data/stock.json')
+const { stores } = require('../../_data/yarnStores.json')
 
 describe('Lettlopi', () => {
   it('shows all colors and toggles visibility', () => {
@@ -19,6 +20,12 @@ describe('Lettlopi', () => {
     cy.get('.available').each($el => {
       cy.wrap($el.children().find('ul').children()).should('have.length.above', 0)
     })
+  })
+
+  it('shows when each store was last fetched', () => {
+    cy.visit('/fi/yarns/lettlopi')
+    cy.get('.store-updates > li').should('have.length', stores.length)
+    cy.get('.store-updates > li > time[datetime]').should('have.length', stores.length)
   })
 
   it('links to correct url from pattern', () => {
