@@ -4,6 +4,7 @@ const cheerio = require('cheerio')
 const fs = require('fs')
 const prevStock = require('../_data/stock.json')
 const colors = require('../_data/yarnColors.json')
+const yarnStores = require('../_data/yarnStores.json')
 
 const colorCodes = colors.map(color => color.code)
 
@@ -256,6 +257,16 @@ const getColorsOrPrevious = async (store, getColors, failedStores) => {
   }
 }
 
+const getUpdatedByStore = failedStores => {
+  const now = new Date().toISOString()
+  return Object.fromEntries(
+    yarnStores.stores.map(store => [
+      store,
+      failedStores.includes(store) ? (prevStock.updatedByStore?.[store] ?? prevStock.updated) : now
+    ])
+  )
+}
+
 const reportFailedStores = failedStores => {
   if (failedStores.length && process.env.GITHUB_OUTPUT) {
     fs.appendFileSync(process.env.GITHUB_OUTPUT, `failed_stores=${failedStores.join(', ')}\n`)
@@ -347,7 +358,9 @@ const writeStockFile = async () => {
     })
   })
 
-  const stringifiedStock = JSON.stringify({ stock, updated: new Date() }, null, 2)
+  const updatedByStore = getUpdatedByStore(failedStores)
+  const updated = Object.values(updatedByStore).sort().at(-1)
+  const stringifiedStock = JSON.stringify({ stock, updated, updatedByStore }, null, 2)
 
   fs.writeFile('./_data/stock.json', stringifiedStock, err => {
     if (err) throw err

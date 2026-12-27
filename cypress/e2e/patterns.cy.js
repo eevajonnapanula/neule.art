@@ -1,5 +1,6 @@
 const colorOptions = require('../../_data/colorOptions.json')
 const translations = require('../../_data/translations.json')
+const { stores } = require('../../_data/yarnStores.json')
 
 const outlinedSections = $paths =>
   [
@@ -353,5 +354,15 @@ describe('Changing colors without submitting the form', () => {
     cy.get('#colorA').should('have.value', '000000')
     shouldHaveFill('main', '000000')
     shouldHaveFill('yoke1', 'EE1313')
+  })
+})
+
+describe('Store updates', () => {
+  ;['simple', 'multicolor'].forEach(pattern => {
+    it(`shows when each store was last fetched in the ${pattern} pattern`, () => {
+      cy.visit(`/fi/patterns/sweaters/${pattern}`)
+      cy.get('.store-updates > li').should('have.length', stores.length)
+      cy.get('.store-updates > li > time[datetime]').should('have.length', stores.length)
+    })
   })
 })

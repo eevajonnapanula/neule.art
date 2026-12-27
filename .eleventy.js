@@ -1,9 +1,8 @@
-const { format } = require('date-fns')
-
 const { getRiddari, getFourColorRiddari } = require('./helpers/getShirt')
 const { getRandomColors } = require('./helpers/getRandomColors')
 const { parseColors, parseAllColors } = require('./helpers/getAvailableColors')
 const { adjustColor } = require('./helpers/adjustColor')
+const { getStoreUpdates } = require('./helpers/getStoreUpdates')
 const yarnColors = require('./_data/yarnColors.json')
 const translations = require('./_data/translations.json')
 const stock = require('./_data/stock.json')
@@ -135,10 +134,8 @@ module.exports = function (eleventyConfig) {
     return parseAllColors(yarnColors, locale)
   })
 
-  eleventyConfig.addShortcode('time', function (time) {
-    const datetime = new Date(time)
-
-    return `<time datetime="${time}">${format(datetime, 'dd.MM.yyyy HH:mm (OOOO)')}</time>`
+  eleventyConfig.addShortcode('storeUpdates', function (locale) {
+    return getStoreUpdates(locale)
   })
 
   eleventyConfig.addShortcode('breadcrumbs', function (breadcrumbsObj, locale, query) {

@@ -26,8 +26,11 @@ jobs:
           git config --global user.email "ci@eevis.codes"
           git config --global user.name "updater-bot"
           git add .
-          git commit -a -m "Update stock"
-          git push origin main
+          # Nothing changes if every store fails
+          if ! git diff --cached --quiet; then
+            git commit -m "Update stock"
+            git push origin main
+          fi
       # Runs after the commit, so the update is saved but the failed run sends a notification
       - name: Notify about stores that could not be updated
         if: steps.stock.outputs.failed_stores != ''
