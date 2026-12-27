@@ -438,15 +438,22 @@ section {
 
 @supports selector(:has(*)) {
   .highlight-toggle {
-    display: flex;
+    display: grid;
+    grid-template-columns: auto 1fr;
     align-items: center;
-    gap: 0.75rem;
+    column-gap: 0.75rem;
     margin-top: 1rem;
   }
 }
 
 .highlight-toggle > label {
   cursor: pointer;
+}
+
+#show-highlights-hint {
+  grid-column: 2;
+  margin: 0;
+  font-size: 1rem;
 }
 
 #show-highlights {
@@ -562,6 +569,6 @@ section {
   }
 
   .color-picker-wrapper .shirt {
-    max-height: calc(100vh - 7rem);
+    max-height: calc(100vh - 11rem);
   }
 }

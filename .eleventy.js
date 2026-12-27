@@ -213,8 +213,9 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addShortcode('highlightToggle', function (locale) {
     return `
       <div class="highlight-toggle">
-        <input type="checkbox" role="switch" id="show-highlights" />
+        <input type="checkbox" role="switch" id="show-highlights" aria-describedby="show-highlights-hint" />
         <label for="show-highlights">${translations[locale].showHighlights}</label>
+        <p id="show-highlights-hint">${translations[locale].showHighlightsHint}</p>
       </div>`
   })
 

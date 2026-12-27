@@ -106,6 +106,16 @@ describe('Sweater Simple', () => {
     shouldOutlineOnly([])
   })
 
+  it('explains how the highlight toggle works', () => {
+    const hint = translations.fi.showHighlightsHint
+
+    cy.get('#show-highlights').should('have.attr', 'aria-describedby', 'show-highlights-hint')
+    cy.get('#show-highlights-hint').scrollIntoView().should('be.visible').and('have.text', hint)
+
+    cy.get('#show-highlights').check()
+    cy.get('#show-highlights-hint').scrollIntoView().should('be.visible').and('have.text', hint)
+  })
+
   it('remembers the highlight setting when a new page is loaded', () => {
     cy.get('#show-highlights').check()
 
