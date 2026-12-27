@@ -2,6 +2,7 @@ const { getRiddari, getFourColorRiddari } = require('./helpers/getShirt')
 const { getRandomColors } = require('./helpers/getRandomColors')
 const { parseColors, parseAllColors } = require('./helpers/getAvailableColors')
 const { adjustColor } = require('./helpers/adjustColor')
+const { getStoreSummary } = require('./helpers/getStoreSummary')
 const { getStoreUpdates } = require('./helpers/getStoreUpdates')
 const yarnColors = require('./_data/yarnColors.json')
 const translations = require('./_data/translations.json')
@@ -130,6 +131,10 @@ module.exports = function (eleventyConfig) {
     return parseColors(yarnColors, locale)
   })
 
+  eleventyConfig.addShortcode('storeSummary', function (locale) {
+    return getStoreSummary(locale)
+  })
+
   eleventyConfig.addShortcode('allColorAvailability', function (locale) {
     return parseAllColors(yarnColors, locale)
   })
@@ -216,6 +221,15 @@ module.exports = function (eleventyConfig) {
         <input type="checkbox" role="switch" id="show-highlights" aria-describedby="show-highlights-hint" />
         <label for="show-highlights">${translations[locale].showHighlights}</label>
         <p id="show-highlights-hint">${translations[locale].showHighlightsHint}</p>
+      </div>`
+  })
+
+  eleventyConfig.addShortcode('shareButtons', function (locale) {
+    const { shareLink, copied, failed } = translations[locale].share
+    return `
+      <div class="share" hidden>
+        <button type="button" class="secondary" id="copy-link" data-copied="${copied}" data-failed="${failed}">${shareLink}</button>
+        <p id="share-status" role="status"></p>
       </div>`
   })
 

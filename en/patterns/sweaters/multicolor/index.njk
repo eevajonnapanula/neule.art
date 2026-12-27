@@ -39,6 +39,7 @@ metaImage = metadata[locale].metaImage %} {% breadcrumbs breadcrumbs, locale, el
         </div>
         <button type="submit">Check the result</button>
       </form>
+      {% shareButtons locale %}
 
       {% randomColorsLinkSweaterMulticolor locale %}
 
@@ -47,6 +48,7 @@ metaImage = metadata[locale].metaImage %} {% breadcrumbs breadcrumbs, locale, el
 </section>
   <section>
     <h2>Color Availability</h2>
+    {% storeSummary locale %}
     
     <div class="color-picker-wrapper switcher">
       {% colorAvailability locale %}</div>

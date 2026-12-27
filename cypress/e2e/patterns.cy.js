@@ -1,6 +1,10 @@
 const colorOptions = require('../../_data/colorOptions.json')
 const translations = require('../../_data/translations.json')
-const { stores } = require('../../_data/yarnStores.json')
+const yarnStores = require('../../_data/yarnStores.json')
+const yarnColors = require('../../_data/yarnColors.json')
+const { stock } = require('../../_data/stock.json')
+
+const { stores } = yarnStores
 
 const outlinedSections = $paths =>
   [
@@ -317,6 +321,93 @@ describe('Changing colors without submitting the form', () => {
   })
 })
 
+describe('Copying the link', () => {
+  const visit = (url, writeText) => {
+    cy.intercept('https://eu.umami.is/**', { statusCode: 204 })
+    cy.visit(url, {
+      onBeforeLoad: win => {
+        Object.defineProperty(win.navigator, 'clipboard', { value: { writeText } })
+      }
+    })
+  }
+
+  ;['fi', 'en', 'no'].forEach(locale => {
+    ;['simple', 'multicolor'].forEach(type => {
+      it(`copies the current URL in ${locale} ${type}`, () => {
+        const { shareLink, copied } = translations[locale].share
+        const writeText = cy.stub().as('writeText').resolves()
+        const picker = type === 'simple' ? 'colorA' : 'main-color'
+
+        visit(`/${locale}/patterns/sweaters/${type}/`, writeText)
+        cy.pickColor(picker, 'EE1313')
+        cy.contains('button', shareLink).click()
+        cy.get('#share-status').should('have.text', copied)
+        cy.location('href').then(href => {
+          expect(href).to.include('EE1313')
+          cy.get('@writeText').should('have.been.calledOnceWith', href)
+        })
+
+        cy.pickColor(picker, 'FEFEFE')
+        cy.get('#share-status').should('have.text', '')
+      })
+    })
+  })
+
+  it('tells when copying fails', () => {
+    visit('/en/patterns/sweaters/simple/', cy.stub().rejects(new Error('Not allowed')))
+    cy.get('#copy-link').click()
+    cy.get('#share-status').should('have.text', translations.en.share.failed)
+  })
+
+  it('keeps the status when the page finishes loading', () => {
+    visit('/en/patterns/sweaters/simple/', cy.stub().resolves())
+    cy.get('#copy-link').click()
+    cy.get('#share-status').should('have.text', translations.en.share.copied)
+    cy.window().then(win => win.dispatchEvent(new win.Event('load')))
+    cy.get('#share-status').should('have.text', translations.en.share.copied)
+  })
+
+  it('does not confirm copying if the colors changed meanwhile', () => {
+    let finishCopying
+    const copying = new Promise(resolve => {
+      finishCopying = resolve
+    })
+
+    visit('/en/patterns/sweaters/simple/', () => copying)
+    cy.get('#copy-link').click()
+    cy.pickColor('colorA', 'EE1313')
+    cy.then(() => finishCopying())
+    cy.wait(100)
+    cy.get('#share-status').should('have.text', '')
+  })
+})
+
+describe('Without Intl.ListFormat', () => {
+  it('still updates the page when a color is picked', () => {
+    const summaryData = /(<script[^>]*id="store-summary-data"[^>]*>)[^]*?(<\/script>)/
+    const data = {
+      texts: { allColors: 'All colors:' },
+      stores: ['Store A', 'Store B'].map(name => ({ name, unavailable: [] }))
+    }
+
+    cy.intercept('https://eu.umami.is/**', { statusCode: 204 })
+    cy.intercept('/en/patterns/sweaters/simple/', req => {
+      req.continue(res => {
+        res.body = res.body.replace(summaryData, `$1${JSON.stringify(data)}$2`)
+      })
+    })
+    cy.visit('/en/patterns/sweaters/simple/', {
+      onBeforeLoad: win => {
+        win.Intl.ListFormat = undefined
+      }
+    })
+
+    cy.get('#store-summary').should('have.text', 'All colors: Store A, Store B.')
+    cy.pickColor('colorA', 'EE1313')
+    cy.location('search').should('include', 'EE1313')
+  })
+})
+
 describe('Color combobox', () => {
   const black = '000000'
   const isOpen = () => cy.get('#colorA').should('have.attr', 'aria-expanded', 'true')
@@ -581,5 +672,112 @@ describe('Store updates', () => {
       cy.get('.store-updates > li').should('have.length', stores.length)
       cy.get('.store-updates > li > time[datetime]').should('have.length', stores.length)
     })
+  })
+})
+
+describe('Store summary', () => {
+  const simple = '/en/patterns/sweaters/simple/'
+  const texts = translations.en.storeSummary
+  const countryNames = { fi: 'Norja', en: 'Norway', no: 'Norge' }
+
+  const getExpected = colorValues => {
+    const selected = colorValues.map(value => yarnColors.find(({ colorValue }) => colorValue === value))
+    const missing = stores.map(store => ({
+      name: yarnStores[store].name,
+      colors: selected
+        .filter(({ code }) => !stock.find(item => item.code === code).availability[store])
+        .map(({ value, code }) => `${value} (${code})`)
+    }))
+    return {
+      complete: missing.filter(({ colors }) => !colors.length),
+      incomplete: missing.filter(({ colors }) => colors.length)
+    }
+  }
+
+  // Stock changes daily, so use fixed data where the result needs to be known
+  const visitWithStores = (summaryStores, url = simple) => {
+    cy.intercept({ method: 'GET', pathname: simple }, req => {
+      req.headers['accept-encoding'] = 'identity'
+      delete req.headers['if-none-match']
+      req.continue(res => {
+        res.body = res.body.replace(
+          /(<script type="application\/json" id="store-summary-data">)[^<]*/,
+          (_, tag) => tag + JSON.stringify({ texts, stores: summaryStores })
+        )
+      })
+    })
+    cy.visit(url)
+  }
+
+  const black = { value: '000000', label: 'black (0059)' }
+  const crimson = { value: 'EE1313', label: 'crimson red (9434)' }
+  const summaryShouldBe = (paragraphs, items) => {
+    cy.get('#store-summary').should($summary => {
+      const textsOf = selector => [...$summary[0].querySelectorAll(selector)].map(element => element.textContent)
+      expect(textsOf('p')).to.deep.equal(paragraphs)
+      expect(textsOf('li')).to.deep.equal(items)
+    })
+  }
+
+  ;[
+    ['simple', 'fourColors'],
+    ['multicolor', 'multipleColors']
+  ].forEach(([pattern, key]) => {
+    ;['fi', 'en', 'no'].forEach(locale => {
+      it(`matches the stock for the default colors in the ${pattern} pattern in ${locale}`, () => {
+        const { complete, incomplete } = getExpected(colorOptions[key].map(({ defaultColor }) => defaultColor))
+        const { allColors, someMissing, noStoreHasAll } = translations[locale].storeSummary
+
+        cy.visit(`/${locale}/patterns/sweaters/${pattern}/`)
+        cy.get('#store-summary li').should('have.length', incomplete.length)
+        incomplete.forEach(({ name, colors }, index) => {
+          cy.get('#store-summary li')
+            .eq(index)
+            .should('contain', name)
+            .and('contain', `: ${colors.join(', ')}`)
+        })
+        if (complete.length) {
+          cy.get('#store-summary p').first().should('contain', allColors)
+          complete.forEach(({ name }) => cy.get('#store-summary p').first().should('contain', name))
+        }
+        if (incomplete.length) {
+          cy.get('#store-summary p')
+            .last()
+            .should('have.text', complete.length ? someMissing : noStoreHasAll)
+        }
+        cy.get('#store-summary').should('contain', `Den lykkelige sau (${countryNames[locale]})`)
+      })
+    })
+  })
+
+  it('updates when a color is changed and restored', () => {
+    visitWithStores([
+      { name: 'Store A', unavailable: [] },
+      { name: 'Store B', unavailable: [crimson] }
+    ])
+    const allStores = [`${texts.allColors} Store A and Store B.`]
+    summaryShouldBe(allStores, [])
+
+    cy.pickColor('colorA', 'EE1313')
+    summaryShouldBe([`${texts.allColors} Store A.`, texts.someMissing], ['Store B: crimson red (9434)'])
+
+    cy.go('back')
+    summaryShouldBe(allStores, [])
+  })
+
+  it('tells when no store has all the colors', () => {
+    visitWithStores(
+      [
+        { name: 'Store A', unavailable: [black] },
+        { name: 'Store B', unavailable: [black, crimson] }
+      ],
+      `${simple}?a=000000&b=EE1313&c=DC7633&d=AED6F1`
+    )
+    summaryShouldBe([texts.noStoreHasAll], ['Store A: black (0059)', 'Store B: black (0059), crimson red (9434)'])
+  })
+
+  it('lists a color once when several pickers use it', () => {
+    visitWithStores([{ name: 'Store A', unavailable: [crimson] }], `${simple}?a=EE1313&b=EE1313&c=EE1313&d=AED6F1`)
+    summaryShouldBe([texts.noStoreHasAll], ['Store A: crimson red (9434)'])
   })
 })

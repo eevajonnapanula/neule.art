@@ -94,6 +94,17 @@ button:active {
   background-color: var(--c-background);
 }
 
+button.secondary {
+  border-color: var(--c-primary);
+  color: var(--c-primary);
+  background-color: var(--c-background);
+}
+
+button.secondary:active {
+  color: var(--c-background);
+  background-color: var(--c-primary);
+}
+
 form[name^='contact'] {
   display: flex;
   flex-direction: column;
@@ -430,6 +441,12 @@ section {
 .google-play-wrapper {
   align-content: center;
   margin-top: 2rem;
+}
+
+#share-status {
+  min-height: 1.5em;
+  margin: 0.5rem 0 0;
+  font-size: 1rem;
 }
 
 .highlight-toggle {

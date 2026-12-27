@@ -4,7 +4,9 @@
       "title": "Color pickers show the color!",
       "datetime": "2026-12-27",
       "items": [
-        "Color pickers now show the color in addition to the color name and colorway."
+        "Color pickers now show the color itself alongside its name and colorway.",
+        "It's now easier to copy and share a link to your selected colors.",
+        "You can now see which stores might have all your selected colors, and which might be missing some."
       ]
     },
     {
@@ -173,7 +175,9 @@
       "title": "Väriä valitessa näkee nyt myös värin!",
       "datetime": "2026-12-27",
       "items": [
-        "Värivalitsimen listassa näkyy nyt myös langan väri langan nimen ja värikoodin lisäksi. "
+        "Värivalitsimen listassa näkyy nyt myös langan väri langan nimen ja värikoodin lisäksi.",
+        "Linkin valitsemiisi väreihin voi nyt kopioida ja jakaa entistä helpommin.",
+        "Lisäksi näet, mistä kaupoista saattaa löytyä kaikki valitsemasi värit ja mistä jokin väri saattaa puuttua."
       ]
     },
     {

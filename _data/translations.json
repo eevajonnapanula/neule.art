@@ -10,6 +10,11 @@
     "randomColors": "Näytä satunnaiset värit",
     "showHighlights": "Korosta valittu väri",
     "showHighlightsHint": "Laita tämä päälle ja avaa värivalikko. Näet, missä kohdissa villapaitaa väri on.",
+    "share": {
+      "shareLink": "Jaa linkki",
+      "copied": "Linkki kopioitu.",
+      "failed": "Kopiointi ei onnistunut. Voit kopioida linkin selaimen osoiteriviltä."
+    },
     "yarnAvailability": {
       "availableIn": "Saatavilla",
       "notAvailable": "Ei saatavilla kaupoissa "
@@ -19,6 +24,11 @@
       "showOnlyAvailable": "Näytä vain valituissa lankakaupoissa saatavilla olevat"
     },
     "storeUpdates": "Tiedot haettu kaupoista",
+    "storeSummary": {
+      "allColors": "Kaikkia valitsemiasi värejä näyttäisi olevan saatavilla seuraavissa kaupoissa:",
+      "someMissing": "Osa väreistä näyttäisi puuttuvan seuraavista kaupoista:",
+      "noStoreHasAll": "Mistään yksittäisestä kaupasta ei näyttäisi löytyvän kaikkia valitsemiasi värejä. Nämä näyttäisivät puuttuvan:"
+    },
     "breadcrumbs": "Murupolku",
     "fourColorTexts": {
       "a": "A (pääväri)",
@@ -60,6 +70,11 @@
     "randomColors": "Show random colors",
     "showHighlights": "Highlight the selected color",
     "showHighlightsHint": "Turn this on and open a color picker. You'll see where the color is in the sweater.",
+    "share": {
+      "shareLink": "Share link",
+      "copied": "Link copied",
+      "failed": "Copying didn't work. You can copy the link from the browser's address bar."
+    },
     "yarnAvailability": {
       "availableIn": "Available in",
       "notAvailable": "Not available in "
@@ -69,6 +84,11 @@
       "showOnlyAvailable": "Show only available colors in selected stores"
     },
     "storeUpdates": "Data fetched from stores",
+    "storeSummary": {
+      "allColors": "All the colors you picked seem to be available in the following stores:",
+      "someMissing": "Some colors seem to be missing from the following stores:",
+      "noStoreHasAll": "No single store seems to have all the colors you picked. These seem to be missing:"
+    },
     "breadcrumbs": "Breadcrumbs",
     "fourColorTexts": {
       "a": "A (main color)",
@@ -110,6 +130,11 @@
     "randomColors": "Vis tilfeldige farger",
     "showHighlights": "Uthev valgt farge",
     "showHighlightsHint": "Slå på denne og åpne en fargemeny. Da ser du hvor på genseren fargen er.",
+    "share": {
+      "shareLink": "Del lenke",
+      "copied": "Lenken er kopiert",
+      "failed": "Kopieringen mislyktes. Du kan kopiere lenken fra adressefeltet i nettleseren."
+    },
     "yarnAvailability": {
       "availableIn": "Tilgjengelig i ",
       "notAvailable": "Ikke tilgjengelig i "
@@ -119,6 +144,11 @@
       "showOnlyAvailable": "Vis kun farger som er tilgjengelig i utvalgte butikker"
     },
     "storeUpdates": "Data hentet fra butikker",
+    "storeSummary": {
+      "allColors": "Alle fargene du har valgt ser ut til å være tilgjengelige i følgende butikker:",
+      "someMissing": "Noen farger ser ut til å mangle i følgende butikker:",
+      "noStoreHasAll": "Ingen enkelt butikk ser ut til å ha alle fargene du har valgt. Disse ser ut til å mangle:"
+    },
     "breadcrumbs": "Brødsmuler",
     "fourColorTexts": {
       "a": "A (Bunnfarge)",
