@@ -316,6 +316,11 @@ const updateColorVisibility = selectedColors => {
   })
 }
 
+const formatList = (items, locale) => {
+  if (!Intl.ListFormat) return items.join(', ')
+  return new Intl.ListFormat(locale === 'no' ? 'nb' : locale).format(items)
+}
+
 const updateStoreSummary = (selectedColors, locale) => {
   const { texts, stores } = JSON.parse(document.getElementById('store-summary-data').textContent)
   const uniqueColors = [...new Set(selectedColors)]
@@ -329,8 +334,7 @@ const updateStoreSummary = (selectedColors, locale) => {
 
   const content = []
   if (complete.length) {
-    const names = new Intl.ListFormat(locale === 'no' ? 'nb' : locale).format(complete)
-    content.push(createElement('p', {}, `${texts.allColors} ${names}.`))
+    content.push(createElement('p', {}, `${texts.allColors} ${formatList(complete, locale)}.`))
   }
   if (incomplete.length) {
     const items = incomplete.map(({ name, missing }) => createElement('li', {}, `${name}: ${missing.join(', ')}`))
@@ -407,6 +411,10 @@ const setupNavigation = url => {
   noNav.setAttribute('href', navUrlNo)
 }
 
+const setShareStatus = text => {
+  document.getElementById('share-status').textContent = text
+}
+
 const render = (pickers, locale) => {
   const url = new URL(window.location.href)
   const selectedColors = pickers.map(({ key, defaultColor }) =>
@@ -452,12 +460,14 @@ const setupColorChanges = (pickers, type, locale) => {
 
     updateHistory(isSameChange ? 'replaceState' : 'pushState', url)
     render(pickers, locale)
+    setShareStatus('')
   })
 
   addEventListener('popstate', event => {
     event.stopImmediatePropagation()
     settle()
     render(pickers, locale)
+    setShareStatus('')
   })
 
   addEventListener('pagehide', settle)
@@ -486,6 +496,28 @@ const setupHighlightToggle = (type, locale) => {
     }
     window.umami?.track('Highlights toggled', { type, language: locale, enabled: toggle.checked })
   })
+}
+
+const setupShare = (type, locale) => {
+  const button = document.getElementById('copy-link')
+
+  button.addEventListener('click', async () => {
+    const { copied, failed } = button.dataset
+    const { href } = window.location
+    setShareStatus('')
+
+    try {
+      await navigator.clipboard.writeText(href)
+    } catch {
+      setShareStatus(failed)
+      return
+    }
+    // The colors may have changed while the link was being copied
+    if (window.location.href === href) setShareStatus(copied)
+    window.umami?.track('Link copied', { type, language: locale })
+  })
+
+  document.querySelector('.share').hidden = false
 }
 
 const setupAvailabilityFilter = () => {
@@ -523,6 +555,7 @@ const setupPattern = () => {
 
   setupColorChanges(pickers, type, locale)
   setupHighlightToggle(type, locale)
+  setupShare(type, locale)
 }
 
 setupPattern()

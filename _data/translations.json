@@ -10,6 +10,11 @@
     "randomColors": "Näytä satunnaiset värit",
     "showHighlights": "Korosta valittu väri",
     "showHighlightsHint": "Laita tämä päälle ja avaa värivalikko. Näet, missä kohdissa villapaitaa väri on.",
+    "share": {
+      "shareLink": "Jaa linkki",
+      "copied": "Linkki kopioitu.",
+      "failed": "Kopiointi ei onnistunut. Voit kopioida linkin selaimen osoiteriviltä."
+    },
     "yarnAvailability": {
       "availableIn": "Saatavilla",
       "notAvailable": "Ei saatavilla kaupoissa "
@@ -65,6 +70,11 @@
     "randomColors": "Show random colors",
     "showHighlights": "Highlight the selected color",
     "showHighlightsHint": "Turn this on and open a color picker. You'll see where the color is in the sweater.",
+    "share": {
+      "shareLink": "Share link",
+      "copied": "Link copied",
+      "failed": "Copying didn't work. You can copy the link from the browser's address bar."
+    },
     "yarnAvailability": {
       "availableIn": "Available in",
       "notAvailable": "Not available in "
@@ -120,6 +130,11 @@
     "randomColors": "Vis tilfeldige farger",
     "showHighlights": "Uthev valgt farge",
     "showHighlightsHint": "Slå på denne og åpne en fargemeny. Da ser du hvor på genseren fargen er.",
+    "share": {
+      "shareLink": "Del lenke",
+      "copied": "Lenken er kopiert",
+      "failed": "Kopieringen mislyktes. Du kan kopiere lenken fra adressefeltet i nettleseren."
+    },
     "yarnAvailability": {
       "availableIn": "Tilgjengelig i ",
       "notAvailable": "Ikke tilgjengelig i "

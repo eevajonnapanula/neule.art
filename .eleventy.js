@@ -224,6 +224,15 @@ module.exports = function (eleventyConfig) {
       </div>`
   })
 
+  eleventyConfig.addShortcode('shareButtons', function (locale) {
+    const { shareLink, copied, failed } = translations[locale].share
+    return `
+      <div class="share" hidden>
+        <button type="button" class="secondary" id="copy-link" data-copied="${copied}" data-failed="${failed}">${shareLink}</button>
+        <p id="share-status" role="status"></p>
+      </div>`
+  })
+
   eleventyConfig.addShortcode('stockChanges', function () {
     return JSON.stringify(stockChanges)
   })

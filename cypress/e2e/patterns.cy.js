@@ -321,6 +321,93 @@ describe('Changing colors without submitting the form', () => {
   })
 })
 
+describe('Copying the link', () => {
+  const visit = (url, writeText) => {
+    cy.intercept('https://eu.umami.is/**', { statusCode: 204 })
+    cy.visit(url, {
+      onBeforeLoad: win => {
+        Object.defineProperty(win.navigator, 'clipboard', { value: { writeText } })
+      }
+    })
+  }
+
+  ;['fi', 'en', 'no'].forEach(locale => {
+    ;['simple', 'multicolor'].forEach(type => {
+      it(`copies the current URL in ${locale} ${type}`, () => {
+        const { shareLink, copied } = translations[locale].share
+        const writeText = cy.stub().as('writeText').resolves()
+        const picker = type === 'simple' ? 'colorA' : 'main-color'
+
+        visit(`/${locale}/patterns/sweaters/${type}/`, writeText)
+        cy.pickColor(picker, 'EE1313')
+        cy.contains('button', shareLink).click()
+        cy.get('#share-status').should('have.text', copied)
+        cy.location('href').then(href => {
+          expect(href).to.include('EE1313')
+          cy.get('@writeText').should('have.been.calledOnceWith', href)
+        })
+
+        cy.pickColor(picker, 'FEFEFE')
+        cy.get('#share-status').should('have.text', '')
+      })
+    })
+  })
+
+  it('tells when copying fails', () => {
+    visit('/en/patterns/sweaters/simple/', cy.stub().rejects(new Error('Not allowed')))
+    cy.get('#copy-link').click()
+    cy.get('#share-status').should('have.text', translations.en.share.failed)
+  })
+
+  it('keeps the status when the page finishes loading', () => {
+    visit('/en/patterns/sweaters/simple/', cy.stub().resolves())
+    cy.get('#copy-link').click()
+    cy.get('#share-status').should('have.text', translations.en.share.copied)
+    cy.window().then(win => win.dispatchEvent(new win.Event('load')))
+    cy.get('#share-status').should('have.text', translations.en.share.copied)
+  })
+
+  it('does not confirm copying if the colors changed meanwhile', () => {
+    let finishCopying
+    const copying = new Promise(resolve => {
+      finishCopying = resolve
+    })
+
+    visit('/en/patterns/sweaters/simple/', () => copying)
+    cy.get('#copy-link').click()
+    cy.pickColor('colorA', 'EE1313')
+    cy.then(() => finishCopying())
+    cy.wait(100)
+    cy.get('#share-status').should('have.text', '')
+  })
+})
+
+describe('Without Intl.ListFormat', () => {
+  it('still updates the page when a color is picked', () => {
+    const summaryData = /(<script[^>]*id="store-summary-data"[^>]*>)[^]*?(<\/script>)/
+    const data = {
+      texts: { allColors: 'All colors:' },
+      stores: ['Store A', 'Store B'].map(name => ({ name, unavailable: [] }))
+    }
+
+    cy.intercept('https://eu.umami.is/**', { statusCode: 204 })
+    cy.intercept('/en/patterns/sweaters/simple/', req => {
+      req.continue(res => {
+        res.body = res.body.replace(summaryData, `$1${JSON.stringify(data)}$2`)
+      })
+    })
+    cy.visit('/en/patterns/sweaters/simple/', {
+      onBeforeLoad: win => {
+        win.Intl.ListFormat = undefined
+      }
+    })
+
+    cy.get('#store-summary').should('have.text', 'All colors: Store A, Store B.')
+    cy.pickColor('colorA', 'EE1313')
+    cy.location('search').should('include', 'EE1313')
+  })
+})
+
 describe('Color combobox', () => {
   const black = '000000'
   const isOpen = () => cy.get('#colorA').should('have.attr', 'aria-expanded', 'true')
