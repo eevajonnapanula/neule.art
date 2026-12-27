@@ -72,13 +72,13 @@ module.exports = function (eleventyConfig) {
       return aValue < bValue ? -1 : 1
     })
 
-    return ` 
-      <fieldset>
-        <label for="${id}">${label}:</label>
+    return `
+      <div class="color-picker">
+        <label id="${id}-label" for="${id}">${label}:</label>
         <select id="${id}" name="${name}">
           ${sortedColors.map(item => `<option value="${item.colorValue}">${item.value} (${item.code})</option>`).join('')}
         </select>
-      </fieldset>`
+      </div>`
   })
 
   eleventyConfig.addShortcode('urlBuilder', function (query, path, pathToServerless, locale) {
@@ -213,8 +213,9 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addShortcode('highlightToggle', function (locale) {
     return `
       <div class="highlight-toggle">
-        <input type="checkbox" role="switch" id="show-highlights" />
+        <input type="checkbox" role="switch" id="show-highlights" aria-describedby="show-highlights-hint" />
         <label for="show-highlights">${translations[locale].showHighlights}</label>
+        <p id="show-highlights-hint">${translations[locale].showHighlightsHint}</p>
       </div>`
   })
 

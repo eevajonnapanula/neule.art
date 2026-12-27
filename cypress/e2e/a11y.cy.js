@@ -21,4 +21,11 @@ describe('Check accessibility for all pages', () => {
       })
     })
   })
+
+  it('has no violations when a color list is open', () => {
+    cy.visit('/fi/patterns/sweaters/simple')
+    cy.get('#colorA').click()
+    cy.injectAxe()
+    cy.checkA11y()
+  })
 })

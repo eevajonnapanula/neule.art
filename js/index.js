@@ -103,6 +103,203 @@ const getColorOrDefault = (value, defaultColor) => {
   return color in colors ? color : defaultColor
 }
 
+const createElement = (tag, attributes, ...children) => {
+  const element = document.createElement(tag)
+  Object.entries(attributes).forEach(([name, value]) => element.setAttribute(name, value))
+  element.append(...children)
+  return element
+}
+
+const replaceSelect = id => {
+  const select = document.getElementById(id)
+  const labelId = `${id}-label`
+  const listboxId = `${id}-listbox`
+
+  const options = [...select.options].map(({ value, text }) => {
+    const swatch = createElement('span', { class: 'color-swatch', 'aria-hidden': 'true' })
+    swatch.style.backgroundColor = `#${value}`
+    return createElement(
+      'div',
+      { role: 'option', id: `${id}-${value}`, 'data-value': value, 'aria-selected': 'false' },
+      swatch,
+      createElement('span', {}, text)
+    )
+  })
+
+  const combobox = createElement('div', {
+    id,
+    class: 'combobox',
+    role: 'combobox',
+    tabindex: '0',
+    'aria-controls': listboxId,
+    'aria-expanded': 'false',
+    'aria-haspopup': 'listbox',
+    'aria-labelledby': labelId
+  })
+  const listbox = createElement(
+    'div',
+    {
+      id: listboxId,
+      class: 'combobox-listbox',
+      role: 'listbox',
+      tabindex: '-1',
+      'aria-labelledby': labelId,
+      hidden: ''
+    },
+    ...options
+  )
+
+  document.getElementById(labelId).removeAttribute('for')
+  select.id = `${id}-select`
+  select.hidden = true
+  select.after(combobox, listbox)
+}
+
+const getPicker = id => {
+  const combobox = document.getElementById(id)
+  const listbox = document.getElementById(`${id}-listbox`)
+
+  return {
+    combobox,
+    listbox,
+    label: document.getElementById(`${id}-label`),
+    input: document.getElementById(`${id}-select`),
+    options: [...listbox.querySelectorAll('[role="option"]')]
+  }
+}
+
+const getPickerValue = id => getPicker(id).input.value
+
+const setPickerValue = (id, value) => {
+  const { combobox, input, options } = getPicker(id)
+  const selected = options.find(option => option.dataset.value === value)
+
+  input.value = value
+  options.forEach(option => option.setAttribute('aria-selected', option === selected))
+  combobox.replaceChildren(...selected.cloneNode(true).childNodes)
+}
+
+// https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-select-only/
+const setupCombobox = id => {
+  const { combobox, listbox, label, input, options } = getPicker(id)
+  const pageSize = 10
+  const typingTime = 500
+  const lastIndex = options.length - 1
+  let activeIndex = 0
+  let typed = ''
+  let previousSearch = ''
+  let typingTimer
+
+  const isOpen = () => !listbox.hidden
+
+  const setActive = index => {
+    activeIndex = Math.max(0, Math.min(index, lastIndex))
+    options.forEach((option, i) => option.classList.toggle('active', i === activeIndex))
+    combobox.setAttribute('aria-activedescendant', options[activeIndex].id)
+    options[activeIndex].scrollIntoView({ block: 'nearest' })
+  }
+
+  const open = (index = options.findIndex(option => option.dataset.value === input.value)) => {
+    listbox.hidden = false
+    combobox.setAttribute('aria-expanded', 'true')
+    listbox.scrollIntoView({ block: 'nearest' })
+    setActive(index)
+  }
+
+  const close = () => {
+    listbox.hidden = true
+    combobox.setAttribute('aria-expanded', 'false')
+    combobox.removeAttribute('aria-activedescendant')
+    clearTimeout(typingTimer)
+    typed = ''
+    previousSearch = ''
+  }
+
+  const select = () => {
+    const { value } = options[activeIndex].dataset
+    close()
+    if (value === input.value) return
+    setPickerValue(id, value)
+    input.dispatchEvent(new Event('change', { bubbles: true }))
+  }
+
+  const type = character => {
+    if (!isOpen()) open()
+
+    clearTimeout(typingTimer)
+    typingTimer = setTimeout(() => (typed = ''), typingTime)
+    typed += character.toLowerCase()
+
+    const isRepeated = [...typed].every(item => item === typed[0])
+    const search = isRepeated ? typed[0] : typed
+    const start = isRepeated && search === previousSearch ? activeIndex + 1 : 0
+    previousSearch = search
+    const match = options
+      .map((_, i) => (start + i) % options.length)
+      .find(i => options[i].textContent.toLowerCase().startsWith(search))
+
+    if (match !== undefined) setActive(match)
+  }
+
+  const closedKeys = {
+    ArrowDown: () => open(),
+    ArrowUp: () => open(0),
+    Enter: () => open(),
+    ' ': () => open(),
+    Home: () => open(0),
+    End: () => open(lastIndex)
+  }
+
+  const openKeys = {
+    ArrowDown: () => setActive(activeIndex + 1),
+    ArrowUp: ({ altKey }) => (altKey ? select() : setActive(activeIndex - 1)),
+    Enter: select,
+    ' ': select,
+    Escape: close,
+    Home: () => setActive(0),
+    End: () => setActive(lastIndex),
+    PageUp: () => setActive(activeIndex - pageSize),
+    PageDown: () => setActive(activeIndex + pageSize)
+  }
+
+  combobox.addEventListener('keydown', event => {
+    const { key, altKey, ctrlKey, metaKey } = event
+    if (ctrlKey || metaKey) return
+
+    const action = (isOpen() ? openKeys : closedKeys)[key]
+    if (key === ' ' && typed) {
+      event.preventDefault()
+      type(key)
+    } else if (action) {
+      event.preventDefault()
+      action(event)
+    } else if (key.length === 1 && key !== ' ' && !altKey) {
+      event.preventDefault()
+      type(key)
+    }
+  })
+
+  combobox.addEventListener('click', () => (isOpen() ? close() : open()))
+  combobox.addEventListener('blur', () => {
+    if (isOpen() && document.activeElement !== combobox) select()
+  })
+  document.addEventListener('pointerup', ({ target, pointerType }) => {
+    if (pointerType === 'mouse' || !isOpen()) return
+    if (!combobox.contains(target) && !listbox.contains(target)) select()
+  })
+  label.addEventListener('click', () => combobox.focus())
+
+  listbox.addEventListener('mousedown', event => event.preventDefault())
+  listbox.addEventListener('click', ({ target }) => {
+    const index = options.indexOf(target.closest('[role="option"]'))
+    if (index === -1) return
+    setActive(index)
+    select()
+  })
+
+  addEventListener('popstate', close)
+}
+
 const updateShirt = (pickers, selectedColors) => {
   pickers.forEach(({ sections }, index) => {
     sections.forEach(section => {
@@ -152,9 +349,9 @@ const getRandomColors = (allColors, colors, numOfColors = 4) => {
 const generateRandomLinkHref = (locale, keys, path) => {
   let yarnColors = []
   document
-    .querySelector('form select')
-    .querySelectorAll('option')
-    .forEach(item => yarnColors.push(item.value))
+    .querySelector('.combobox-listbox')
+    .querySelectorAll('[role="option"]')
+    .forEach(item => yarnColors.push(item.dataset.value))
 
   const colorsArr = getRandomColors(yarnColors, [], 15)
 
@@ -190,7 +387,7 @@ const render = (pickers, locale) => {
   )
 
   pickers.forEach(({ id }, index) => {
-    document.getElementById(id).value = selectedColors[index]
+    setPickerValue(id, selectedColors[index])
   })
 
   updateShirt(pickers, selectedColors)
@@ -215,7 +412,7 @@ const setupColorChanges = (pickers, type, locale) => {
 
   document.querySelector('.colors-form').addEventListener('change', ({ target }) => {
     const url = new URL(window.location.href)
-    pickers.forEach(({ key, id }) => url.searchParams.set(key, document.getElementById(id).value))
+    pickers.forEach(({ key, id }) => url.searchParams.set(key, getPickerValue(id)))
 
     const isSameChange = pending?.picker === target.name
     if (isSameChange) {
@@ -281,6 +478,11 @@ const setupPattern = () => {
   const [, locale, type] = match
   const pickers = patterns[type]
 
+  pickers.forEach(({ id }) => {
+    replaceSelect(id)
+    setupCombobox(id)
+  })
+  document.querySelector('.colors-form button[type="submit"]').hidden = true
   render(pickers, locale)
   addEventListener('load', () => render(pickers, locale))
 
