@@ -45,7 +45,12 @@ const listItem = (yarnName, yarnCode, color, availability, locale, hideInitially
     .map(([country, stores]) => {
       return stores.length > 0
         ? `<li>${translations[locale].countries[country]}:<ul>
-        ${stores.map(store => `<li><a href="${shops[store].linkToStock}">${shops[store].name}</a></li>`).join('')}
+        ${stores
+          .map(
+            store =>
+              `<li><a data-umami-event="Store link" data-umami-event-store="${shops[store].name}" data-umami-event-color="${yarnCode}" data-umami-event-page="${hideInitially ? 'pattern' : 'yarns'}" data-umami-event-language="${locale}" href="${shops[store].linkToStock}">${shops[store].name}</a></li>`
+          )
+          .join('')}
       </ul></li>`
         : ``
     })

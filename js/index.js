@@ -238,7 +238,7 @@ const setupColorChanges = (pickers, type, locale) => {
   addEventListener('pagehide', settle)
 }
 
-const setupHighlightToggle = () => {
+const setupHighlightToggle = (type, locale) => {
   const storageKey = 'show-highlights'
   const toggle = document.getElementById('show-highlights')
 
@@ -259,6 +259,18 @@ const setupHighlightToggle = () => {
     } catch {
       // Nothing to do
     }
+    window.umami?.track('Highlights toggled', { type, language: locale, enabled: toggle.checked })
+  })
+}
+
+const setupAvailabilityFilter = () => {
+  const toggle = document.getElementById('show-available')
+  if (!toggle) return
+
+  const language = window.location.pathname.substring(1, 3)
+
+  toggle.addEventListener('change', () => {
+    window.umami?.track('Show available toggled', { language, enabled: toggle.checked })
   })
 }
 
@@ -280,7 +292,8 @@ const setupPattern = () => {
   document.getElementById('cta-link').setAttribute('href', randomLinkHref)
 
   setupColorChanges(pickers, type, locale)
-  setupHighlightToggle()
+  setupHighlightToggle(type, locale)
 }
 
 setupPattern()
+setupAvailabilityFilter()
