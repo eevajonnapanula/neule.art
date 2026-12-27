@@ -15,21 +15,11 @@ const getColorsSnurre = () => {
     headers: { 'Accept-Encoding': 'gzip,deflate,compress' }
   }).then(data => {
     const $ = cheerio.load(data.data)
-    const inputsAndLabels = $('.option-selector__btns')
+    const variantsJson = $('variant-picker script[type="application/json"]').first().text()
+    if (!variantsJson) throw new Error('no variant data found on the page')
 
-    const vals = inputsAndLabels
-      .find('input')
-      .toArray()
-      .map(val => {
-        const value = $(val)
-        return {
-          isAvailable: !value.hasClass('is-unavailable'),
-          name: value.attr('value')
-        }
-      })
-
-    const stock = vals.map(variant => {
-      return { available: variant.isAvailable, title: variant.name, code: variant.name.slice(0, 4) }
+    const stock = JSON.parse(variantsJson).variants.map(variant => {
+      return { available: variant.available, title: variant.title, code: variant.title.slice(0, 4) }
     })
 
     return stock
