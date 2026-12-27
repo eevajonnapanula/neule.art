@@ -18712,5 +18712,23 @@
     "store": "lankapuutarha",
     "date": "2026-12-26T05:42:20.010Z",
     "change": "added"
+  },
+  {
+    "code": "0054",
+    "store": "snurre",
+    "date": "2026-12-27T04:40:44.179Z",
+    "change": "deleted"
+  },
+  {
+    "code": "1412",
+    "store": "snurre",
+    "date": "2026-12-27T04:40:44.179Z",
+    "change": "deleted"
+  },
+  {
+    "code": "0052",
+    "store": "snurre",
+    "date": "2026-12-27T04:40:44.179Z",
+    "change": "deleted"
   }
 ]

@@ -95,7 +95,7 @@
     {
       "code": "0054",
       "availability": {
-        "snurre": true,
+        "snurre": false,
         "titityy": true,
         "lankapuutarha": true,
         "lankakaisa": true,
@@ -325,7 +325,7 @@
     {
       "code": "1412",
       "availability": {
-        "snurre": true,
+        "snurre": false,
         "titityy": true,
         "lankapuutarha": true,
         "lankakaisa": true,
@@ -946,7 +946,7 @@
     {
       "code": "0052",
       "availability": {
-        "snurre": true,
+        "snurre": false,
         "titityy": true,
         "lankapuutarha": true,
         "lankakaisa": true,
@@ -1036,15 +1036,15 @@
       }
     }
   ],
-  "updated": "2026-12-27T03:52:00.938Z",
+  "updated": "2026-12-27T04:40:44.179Z",
   "updatedByStore": {
-    "snurre": "2026-12-27T03:52:00.938Z",
-    "titityy": "2026-12-27T03:52:00.938Z",
-    "lankapuutarha": "2026-12-27T03:52:00.938Z",
-    "lankakaisa": "2026-12-27T03:52:00.938Z",
-    "paapo": "2026-12-27T03:52:00.938Z",
-    "piipashop": "2026-12-27T03:52:00.938Z",
-    "somikki": "2026-12-27T03:52:00.938Z",
-    "denlykkeligesau": "2026-12-26T05:24:43.162Z"
+    "snurre": "2026-12-27T04:40:44.179Z",
+    "titityy": "2026-12-27T04:40:44.179Z",
+    "lankapuutarha": "2026-12-27T04:40:44.179Z",
+    "lankakaisa": "2026-12-27T04:40:44.179Z",
+    "paapo": "2026-12-27T04:40:44.179Z",
+    "piipashop": "2026-12-27T04:40:44.179Z",
+    "somikki": "2026-12-27T04:40:44.179Z",
+    "denlykkeligesau": "2026-12-27T04:40:44.179Z"
   }
 }
