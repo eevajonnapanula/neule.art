@@ -76,7 +76,7 @@ module.exports = function (eleventyConfig) {
       <fieldset>
         <label for="${id}">${label}:</label>
         <select id="${id}" name="${name}">
-          ${sortedColors.map(item => `<option value="${item.colorValue}">${item.value} (${item.code})</option>`)}
+          ${sortedColors.map(item => `<option value="${item.colorValue}">${item.value} (${item.code})</option>`).join('')}
         </select>
       </fieldset>`
   })

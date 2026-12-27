@@ -2,12 +2,19 @@
   <div>
     {{ translations[locale].footer.text }} <a href="https://eevis.codes">Eevis</a>.
     {{ translations[locale].footer.instagramText }}
-    <a href="https://instagram.com/neuleart">{{ translations[locale].footer.instagramLinkText }}</a
+    <a
+      data-umami-event="Instagram link"
+      data-umami-event-language="{{ locale }}"
+      href="https://instagram.com/neuleart"
+      >{{ translations[locale].footer.instagramLinkText }}</a
     >.
   </div>
   <div class="footer-pictures switcher">
     <div class="buy-me-a-coffee">
-      <a href="https://www.buymeacoffee.com/eevajonna"
+      <a
+        data-umami-event="Buy me a coffee link"
+        data-umami-event-language="{{ locale }}"
+        href="https://www.buymeacoffee.com/eevajonna"
         ><span class="visually-hidden">Buy me a coffee.</span>
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -106,6 +113,7 @@
         class="google-play-link"
         data-umami-event="Google Play button"
         data-umami-event-language="fi"
+        data-umami-event-location="footer"
         href="https://play.google.com/store/apps/details?id=com.eevajonna.neuleart"
         ><img src="/img/GetItOnGooglePlay_Badge_Fin.png" alt="Lataa Google Playsta"
       /></a>
@@ -113,7 +121,8 @@
       <a
         class="google-play-link"
         data-umami-event="Google Play button"
-        data-umami-event-language="en"
+        data-umami-event-language="{{ locale }}"
+        data-umami-event-location="footer"
         href="https://play.google.com/store/apps/details?id=com.eevajonna.neuleart"
         ><img src="/img/GetItOnGooglePlay_Badge_Eng.png" alt="Get it on Google Play"
       /></a>

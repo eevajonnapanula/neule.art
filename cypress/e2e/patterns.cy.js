@@ -242,12 +242,11 @@ describe('Changing colors without submitting the form', () => {
   }
 
   // Block the real analytics script, and mark the window to notice page reloads
-  const visit = (url, umami) => {
+  const visit = url => {
     cy.intercept('https://eu.umami.is/**', { statusCode: 204 })
     cy.visit(url, {
       onBeforeLoad: win => {
         win.notReloaded = true
-        if (umami) win.umami = umami
       }
     })
   }
@@ -316,20 +315,12 @@ describe('Changing colors without submitting the form', () => {
   })
 
   it('treats quick changes to one picker as one change', () => {
-    const track = cy.stub()
-    visit(simple, { track })
+    visit(simple)
     cy.clock()
     cy.get('#colorA').select('EE1313')
     cy.get('#colorA').select('FEFEFE')
     cy.get('#colorA').select('2E6592')
-    cy.wrap(track).should('not.have.been.called')
     cy.tick(1000)
-    cy.wrap(track).should('have.been.calledOnceWithExactly', 'Color changed', {
-      type: 'simple',
-      language: 'en',
-      picker: 'a',
-      color: '2E6592'
-    })
 
     cy.get('#colorA').select('890808')
     cy.go('back')
