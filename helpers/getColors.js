@@ -8,13 +8,40 @@ const yarnStores = require('../_data/yarnStores.json')
 
 const colorCodes = colors.map(color => color.code)
 
+const timeout = 30000
+const maxAttempts = 3
+const retryDelay = 10000
+
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms))
+
+const isTemporaryError = error => !error.response || error.response.status >= 500
+
+const withRetries = async (url, request, attempt = 1) => {
+  try {
+    return await request()
+  } catch (error) {
+    if (attempt >= maxAttempts || !isTemporaryError(error)) throw error
+    console.warn(`Attempt ${attempt} for ${url} failed, trying again: ${error.message}`)
+    await wait(retryDelay)
+    return withRetries(url, request, attempt + 1)
+  }
+}
+
 const axiosWithHeaders = url =>
-  axios.get(url, { headers: { 'Accept-Encoding': 'gzip,deflate,compress' }, timeout: 30000 })
+  withRetries(url, () => axios.get(url, { headers: { 'Accept-Encoding': 'gzip,deflate,compress' }, timeout }))
+
+// Use node-fetch for stores that for some reason don't work with axios
+const fetchText = url =>
+  withRetries(url, async () => {
+    const response = await fetch(url, { timeout })
+    if (!response.ok) {
+      throw Object.assign(new Error(`Request failed with status code ${response.status}`), { response })
+    }
+    return response.text()
+  })
 
 const getColorsSnurre = () => {
-  return axiosWithHeaders('https://www.snurre.fi/products/istex-lettlopi?variant=37574035669144', {
-    headers: { 'Accept-Encoding': 'gzip,deflate,compress' }
-  }).then(data => {
+  return axiosWithHeaders('https://www.snurre.fi/products/istex-lettlopi?variant=37574035669144').then(data => {
     const $ = cheerio.load(data.data)
     const variantsJson = $('variant-picker script[type="application/json"]').first().text()
     if (!variantsJson) throw new Error('no variant data found on the page')
@@ -28,12 +55,7 @@ const getColorsSnurre = () => {
 }
 
 const getColorsTitityy = async () => {
-  const options = {
-    method: 'GET'
-  }
-  // Use node-fetch because for some reason, this didn't work with axios
-  const res = await fetch('https://titityy.fi/fi/product/istex-lettlopi/10037', options)
-  const data = await res.text()
+  const data = await fetchText('https://titityy.fi/fi/product/istex-lettlopi/10037')
 
   const $ = cheerio.load(data)
   const productJsonString = $('#app').attr('data-page')
@@ -135,14 +157,7 @@ const getColorsPaapo = () => {
 }
 
 const getColorsPiipashop = async () => {
-  const url = 'https://piipashop.fi/category/91/lettlopi-50-g'
-
-  const options = {
-    method: 'GET'
-  }
-  // Use node-fetch because for some reason, this didn't work with axios
-  const res = await fetch(url, options)
-  const data = await res.text()
+  const data = await fetchText('https://piipashop.fi/category/91/lettlopi-50-g')
 
   const $ = cheerio.load(data)
 
