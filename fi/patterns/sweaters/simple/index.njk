@@ -47,6 +47,7 @@ metaImage = metadata[locale].metaImage %} {% breadcrumbs breadcrumbs, locale, el
   </div>
 </section>
   <section class="color-availability"> <h2>Värien saatavuus</h2>
+    {% storeSummary locale %}
     <div class="color-picker-wrapper switcher">
             {% colorAvailability locale %}</div>
 

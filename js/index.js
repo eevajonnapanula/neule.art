@@ -316,6 +316,33 @@ const updateColorVisibility = selectedColors => {
   })
 }
 
+const updateStoreSummary = (selectedColors, locale) => {
+  const { texts, stores } = JSON.parse(document.getElementById('store-summary-data').textContent)
+  const uniqueColors = [...new Set(selectedColors)]
+
+  const storesWithMissing = stores.map(({ name, unavailable }) => ({
+    name,
+    missing: uniqueColors.flatMap(color => unavailable.find(({ value }) => value === color)?.label ?? [])
+  }))
+  const complete = storesWithMissing.filter(({ missing }) => !missing.length).map(({ name }) => name)
+  const incomplete = storesWithMissing.filter(({ missing }) => missing.length)
+
+  const content = []
+  if (complete.length) {
+    const names = new Intl.ListFormat(locale === 'no' ? 'nb' : locale).format(complete)
+    content.push(createElement('p', {}, `${texts.allColors} ${names}.`))
+  }
+  if (incomplete.length) {
+    const items = incomplete.map(({ name, missing }) => createElement('li', {}, `${name}: ${missing.join(', ')}`))
+    content.push(
+      createElement('p', {}, complete.length ? texts.someMissing : texts.noStoreHasAll),
+      createElement('ul', {}, ...items)
+    )
+  }
+
+  document.getElementById('store-summary').replaceChildren(...content)
+}
+
 const updateShirtDescription = (selectedColors, locale) => {
   let beginning
 
@@ -392,6 +419,7 @@ const render = (pickers, locale) => {
 
   updateShirt(pickers, selectedColors)
   updateColorVisibility(selectedColors)
+  updateStoreSummary(selectedColors, locale)
   updateShirtDescription(selectedColors, locale)
   setupNavigation(url)
 }

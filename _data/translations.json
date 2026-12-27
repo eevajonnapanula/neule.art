@@ -19,6 +19,11 @@
       "showOnlyAvailable": "Näytä vain valituissa lankakaupoissa saatavilla olevat"
     },
     "storeUpdates": "Tiedot haettu kaupoista",
+    "storeSummary": {
+      "allColors": "Kaikkia valitsemiasi värejä näyttäisi olevan saatavilla seuraavissa kaupoissa:",
+      "someMissing": "Osa väreistä näyttäisi puuttuvan seuraavista kaupoista:",
+      "noStoreHasAll": "Mistään yksittäisestä kaupasta ei näyttäisi löytyvän kaikkia valitsemiasi värejä. Nämä näyttäisivät puuttuvan:"
+    },
     "breadcrumbs": "Murupolku",
     "fourColorTexts": {
       "a": "A (pääväri)",
@@ -69,6 +74,11 @@
       "showOnlyAvailable": "Show only available colors in selected stores"
     },
     "storeUpdates": "Data fetched from stores",
+    "storeSummary": {
+      "allColors": "All the colors you picked seem to be available in the following stores:",
+      "someMissing": "Some colors seem to be missing from the following stores:",
+      "noStoreHasAll": "No single store seems to have all the colors you picked. These seem to be missing:"
+    },
     "breadcrumbs": "Breadcrumbs",
     "fourColorTexts": {
       "a": "A (main color)",
@@ -119,6 +129,11 @@
       "showOnlyAvailable": "Vis kun farger som er tilgjengelig i utvalgte butikker"
     },
     "storeUpdates": "Data hentet fra butikker",
+    "storeSummary": {
+      "allColors": "Alle fargene du har valgt ser ut til å være tilgjengelige i følgende butikker:",
+      "someMissing": "Noen farger ser ut til å mangle i følgende butikker:",
+      "noStoreHasAll": "Ingen enkelt butikk ser ut til å ha alle fargene du har valgt. Disse ser ut til å mangle:"
+    },
     "breadcrumbs": "Brødsmuler",
     "fourColorTexts": {
       "a": "A (Bunnfarge)",

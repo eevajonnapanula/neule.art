@@ -2,6 +2,7 @@ const { getRiddari, getFourColorRiddari } = require('./helpers/getShirt')
 const { getRandomColors } = require('./helpers/getRandomColors')
 const { parseColors, parseAllColors } = require('./helpers/getAvailableColors')
 const { adjustColor } = require('./helpers/adjustColor')
+const { getStoreSummary } = require('./helpers/getStoreSummary')
 const { getStoreUpdates } = require('./helpers/getStoreUpdates')
 const yarnColors = require('./_data/yarnColors.json')
 const translations = require('./_data/translations.json')
@@ -128,6 +129,10 @@ module.exports = function (eleventyConfig) {
 
   eleventyConfig.addShortcode('colorAvailability', function (locale) {
     return parseColors(yarnColors, locale)
+  })
+
+  eleventyConfig.addShortcode('storeSummary', function (locale) {
+    return getStoreSummary(locale)
   })
 
   eleventyConfig.addShortcode('allColorAvailability', function (locale) {
