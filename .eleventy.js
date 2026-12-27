@@ -72,13 +72,13 @@ module.exports = function (eleventyConfig) {
       return aValue < bValue ? -1 : 1
     })
 
-    return ` 
-      <fieldset>
-        <label for="${id}">${label}:</label>
+    return `
+      <div class="color-picker">
+        <label id="${id}-label" for="${id}">${label}:</label>
         <select id="${id}" name="${name}">
           ${sortedColors.map(item => `<option value="${item.colorValue}">${item.value} (${item.code})</option>`).join('')}
         </select>
-      </fieldset>`
+      </div>`
   })
 
   eleventyConfig.addShortcode('urlBuilder', function (query, path, pathToServerless, locale) {

@@ -32,14 +32,10 @@ describe('Sweater Simple', () => {
 
   it('loads with default values', () => {
     cy.get('h1').contains('Valitse värit villapaitaan')
-    cy.get('select').should('have.length', 4)
+    cy.get('[role="combobox"]').should('have.length', 4)
     colorOptions.fourColors.forEach(color => {
-      cy.get('label').contains(`${translations.fi.fourColorTexts[color.labelKey]}:`)
-      cy.get(`select[id=${color.identifier}]`)
-        .then($select => {
-          $select.children().find('[selected]')
-        })
-        .should('have.value', color.defaultColor)
+      cy.get('.color-picker > label').contains(`${translations.fi.fourColorTexts[color.labelKey]}:`)
+      cy.shouldHaveColor(color.identifier, color.defaultColor)
     })
   })
 
@@ -51,35 +47,18 @@ describe('Sweater Simple', () => {
   })
 
   it('colors can be changed', () => {
-    cy.get('select[name="a"]').select('023F3D')
-    cy.get('select[name="b"]').select('EE1313')
-    cy.get('select[name="c"]').select('094D6D')
-    cy.get('select[name="d"]').select('4A235A')
-    cy.get('button').contains('Katso tulos').click()
+    cy.pickColor('colorA', '023F3D')
+    cy.pickColor('colorB', 'EE1313')
+    cy.pickColor('colorC', '094D6D')
+    cy.pickColor('colorD', '4A235A')
 
-    cy.get(`select[id="colorA"]`)
-      .then($select => {
-        $select.children().find('[selected]')
-      })
-      .should('have.value', '023F3D')
+    cy.shouldHaveColor('colorA', '023F3D')
 
-    cy.get(`select[id="colorB"]`)
-      .then($select => {
-        $select.children().find('[selected]')
-      })
-      .should('have.value', 'EE1313')
+    cy.shouldHaveColor('colorB', 'EE1313')
 
-    cy.get(`select[id="colorC"]`)
-      .then($select => {
-        $select.children().find('[selected]')
-      })
-      .should('have.value', '094D6D')
+    cy.shouldHaveColor('colorC', '094D6D')
 
-    cy.get(`select[id="colorD"]`)
-      .then($select => {
-        $select.children().find('[selected]')
-      })
-      .should('have.value', '4A235A')
+    cy.shouldHaveColor('colorD', '4A235A')
   })
 
   it('has correct values when language is switched', () => {
@@ -90,17 +69,9 @@ describe('Sweater Simple', () => {
 
   it('adjusts colors correctly if link contains old color code', () => {
     cy.visit('/fi/patterns/sweaters/simple/?a=FFFFFF&b=B3752E&c=703F03&d=FAE5D3')
-    cy.get(`select[id="colorA"]`)
-      .then($select => {
-        $select.children().find('[selected]')
-      })
-      .should('have.value', 'E6E9EF')
+    cy.shouldHaveColor('colorA', 'E6E9EF')
 
-    cy.get(`select[id="colorB"]`)
-      .then($select => {
-        $select.children().find('[selected]')
-      })
-      .should('have.value', 'B3752E')
+    cy.shouldHaveColor('colorB', 'B3752E')
   })
 
   it('highlights the sections of the focused color picker when highlights are on', () => {
@@ -161,14 +132,10 @@ describe('Sweater Multicolor', () => {
 
   it('loads with default values', () => {
     cy.get('h1').contains('Valitse värit villapaitaan')
-    cy.get('select').should('have.length', 15)
+    cy.get('[role="combobox"]').should('have.length', 15)
     colorOptions.multipleColors.forEach(color => {
-      cy.get('label').contains(`${translations.fi.multipleColorTexts[color.labelKey]}:`)
-      cy.get(`select[id=${color.identifier}]`)
-        .then($select => {
-          $select.children().find('[selected]')
-        })
-        .should('have.value', color.defaultColor)
+      cy.get('.color-picker > label').contains(`${translations.fi.multipleColorTexts[color.labelKey]}:`)
+      cy.shouldHaveColor(color.identifier, color.defaultColor)
     })
   })
 
@@ -194,17 +161,9 @@ describe('Sweater Multicolor', () => {
     cy.visit(
       '/fi/patterns/sweaters/multicolor/?main=ffffff&sleevePrimary=56595F&sleeveSecondary=0B0B45&yoke1=07587E&yoke2=98B1C5&yoke3=037C79&yoke4=943126&yoke5=B9770E&yoke6=2D1901&yoke7=604978&yoke8=9D845F&yoke9=5D6D7E&yoke10=9DDB13&yoke11=EE1313&yoke12=023F3D'
     )
-    cy.get(`select[id="main-color"]`)
-      .then($select => {
-        $select.children().find('[selected]')
-      })
-      .should('have.value', 'E6E9EF')
+    cy.shouldHaveColor('main-color', 'E6E9EF')
 
-    cy.get(`select[id="sleeve-primary"]`)
-      .then($select => {
-        $select.children().find('[selected]')
-      })
-      .should('have.value', '56595F')
+    cy.shouldHaveColor('sleeve-primary', '56595F')
   })
 
   it('highlights the section of the focused color picker when highlights are on', () => {
@@ -256,7 +215,7 @@ describe('Changing colors without submitting the form', () => {
   it('updates everything in the simple pattern', () => {
     visit(simple)
     cy.get('#DC7633').should('be.visible')
-    cy.get('#colorC').select('EE1313')
+    cy.pickColor('colorC', 'EE1313')
 
     const sections = ['sleeveSecondary', 'yoke3', 'yoke7', 'yoke11']
     sections.forEach(section => shouldHaveFill(section, 'EE1313'))
@@ -276,7 +235,7 @@ describe('Changing colors without submitting the form', () => {
   it('updates every picker in the multicolor pattern', () => {
     visit(multicolor)
     colorOptions.multipleColors.forEach(color => {
-      cy.get(`#${color.identifier}`).select('9DDB13')
+      cy.pickColor(color.identifier, '9DDB13')
       shouldHaveFill(color.queryKey, '9DDB13')
       shouldHaveParam(color.queryKey, '9DDB13')
     })
@@ -286,30 +245,30 @@ describe('Changing colors without submitting the form', () => {
 
   it('keeps a color listed while another picker still uses it', () => {
     visit(`${simple}?a=EE1313&b=EE1313&c=DC7633&d=AED6F1`)
-    cy.get('#colorA').select('000000')
+    cy.pickColor('colorA', '000000')
     cy.get('#EE1313').should('be.visible')
-    cy.get('#colorB').select('000000')
+    cy.pickColor('colorB', '000000')
     cy.get('#EE1313').should('not.be.visible')
   })
 
   it('restores colors with back and forward', () => {
     visit(simple)
-    cy.get('#colorA').select('EE1313')
-    cy.get('#colorD').select('FEFEFE')
+    cy.pickColor('colorA', 'EE1313')
+    cy.pickColor('colorD', 'FEFEFE')
 
     cy.go('back')
-    cy.get('#colorD').should('have.value', 'AED6F1')
+    cy.shouldHaveColor('colorD', 'AED6F1')
     shouldHaveFill('yoke5', 'AED6F1')
     shouldHaveFill('main', 'EE1313')
     shouldHaveParam('d', 'AED6F1')
 
     cy.go('back')
     cy.location('search').should('be.empty')
-    cy.get('#colorA').should('have.value', '000000')
+    cy.shouldHaveColor('colorA', '000000')
     shouldHaveFill('main', '000000')
 
     cy.go('forward')
-    cy.get('#colorA').should('have.value', 'EE1313')
+    cy.shouldHaveColor('colorA', 'EE1313')
     shouldHaveFill('main', 'EE1313')
     shouldNotHaveReloaded()
   })
@@ -317,23 +276,23 @@ describe('Changing colors without submitting the form', () => {
   it('treats quick changes to one picker as one change', () => {
     visit(simple)
     cy.clock()
-    cy.get('#colorA').select('EE1313')
-    cy.get('#colorA').select('FEFEFE')
-    cy.get('#colorA').select('2E6592')
+    cy.pickColor('colorA', 'EE1313')
+    cy.pickColor('colorA', 'FEFEFE')
+    cy.pickColor('colorA', '2E6592')
     cy.tick(1000)
 
-    cy.get('#colorA').select('890808')
+    cy.pickColor('colorA', '890808')
     cy.go('back')
-    cy.get('#colorA').should('have.value', '2E6592')
+    cy.shouldHaveColor('colorA', '2E6592')
     cy.go('back')
-    cy.get('#colorA').should('have.value', '000000')
+    cy.shouldHaveColor('colorA', '000000')
     shouldNotHaveReloaded()
   })
 
   it('keeps the highlight after a color is picked when highlights are on', () => {
     visit(simple)
     cy.get('#show-highlights').check()
-    cy.get('#colorD').select('EE1313')
+    cy.pickColor('colorD', 'EE1313')
     shouldOutlineOnly(['yoke5', 'yoke9'])
 
     cy.get('#colorA').focus()
@@ -342,9 +301,266 @@ describe('Changing colors without submitting the form', () => {
 
   it('uses the default for an unknown color in the URL', () => {
     visit(`${simple}?a=nonsense&b=EE1313`)
-    cy.get('#colorA').should('have.value', '000000')
+    cy.shouldHaveColor('colorA', '000000')
     shouldHaveFill('main', '000000')
     shouldHaveFill('yoke1', 'EE1313')
+  })
+})
+
+describe('Color combobox', () => {
+  const black = '000000'
+  const isOpen = () => cy.get('#colorA').should('have.attr', 'aria-expanded', 'true')
+  const isClosed = () => {
+    cy.get('#colorA').should('have.attr', 'aria-expanded', 'false').and('not.have.attr', 'aria-activedescendant')
+    cy.get('#colorA-listbox').should('not.be.visible')
+  }
+  const press = (key, options = {}) => cy.get('#colorA').trigger('keydown', { key, ...options })
+  const option = index => cy.get('#colorA-listbox [role="option"]').eq(index)
+  const isActive = index => {
+    option(index)
+      .should('have.class', 'active')
+      .and('be.visible')
+      .invoke('attr', 'id')
+      .then(id => cy.get('#colorA').should('have.attr', 'aria-activedescendant', id))
+    cy.focused().should('have.id', 'colorA')
+  }
+  const isActiveColor = name => cy.get('#colorA-listbox .active').should('contain.text', `${name} (`)
+
+  beforeEach(() => {
+    cy.intercept('https://eu.umami.is/**', { statusCode: 204 })
+    cy.visit('/en/patterns/sweaters/simple/')
+    cy.get('#colorA').focus()
+  })
+
+  it('shows the matching color box in every option', () => {
+    cy.get('#colorA').click()
+    cy.get('#colorA-listbox [role="option"]').each($option => {
+      const [r, g, b] = $option[0].dataset.value.match(/../g).map(part => parseInt(part, 16))
+      expect($option.find('.color-swatch').css('background-color')).to.equal(`rgb(${r}, ${g}, ${b})`)
+    })
+  })
+
+  it('opens at the current color without changing it', () => {
+    ;[['ArrowDown'], ['ArrowDown', { altKey: true }], ['Enter'], [' ']].forEach(([key, options]) => {
+      isClosed()
+      press(key, options)
+      isOpen()
+      isActiveColor('black')
+      press('Escape')
+    })
+    isClosed()
+    cy.shouldHaveColor('colorA', black)
+  })
+
+  it('opens at the first or the last option', () => {
+    ;[
+      ['ArrowUp', 0],
+      ['Home', 0],
+      ['End', 44]
+    ].forEach(([key, index]) => {
+      press(key)
+      isOpen()
+      isActive(index)
+      press('Escape')
+    })
+  })
+
+  it('moves between options and stops at the ends', () => {
+    press('Home')
+    press('ArrowUp')
+    isActive(0)
+    press('ArrowDown')
+    isActive(1)
+    press('PageDown')
+    isActive(11)
+    press('PageUp')
+    isActive(1)
+    press('PageUp')
+    isActive(0)
+    press('End')
+    press('ArrowDown')
+    isActive(44)
+    press('PageDown')
+    isActive(44)
+    press('ArrowUp')
+    isActive(43)
+    cy.shouldHaveColor('colorA', black)
+  })
+
+  it('selects with Enter, Space and Alt + Up', () => {
+    ;[['Enter'], [' '], ['ArrowUp', { altKey: true }]].forEach(([key, options], index) => {
+      press('Home')
+      for (let i = 0; i < index; i++) press('ArrowDown')
+      press(key, options)
+      isClosed()
+      option(index)
+        .invoke('attr', 'data-value')
+        .then(value => {
+          cy.shouldHaveColor('colorA', value)
+          cy.location('search').should('contain', `a=${value}`)
+        })
+      cy.focused().should('have.id', 'colorA')
+    })
+  })
+
+  it('selects when the focus moves away, also with Tab', () => {
+    press('Home')
+    cy.get('#colorB').focus()
+    isClosed()
+    option(0)
+      .invoke('attr', 'data-value')
+      .then(value => cy.shouldHaveColor('colorA', value))
+
+    cy.get('#colorA').focus()
+    press('End')
+    cy.press(Cypress.Keyboard.Keys.TAB)
+    cy.focused().should('have.id', 'colorB')
+    isClosed()
+    option(44)
+      .invoke('attr', 'data-value')
+      .then(value => cy.shouldHaveColor('colorA', value))
+  })
+
+  it('keeps the color with Escape and when the combobox is clicked', () => {
+    press('End')
+    press('Escape')
+    isClosed()
+    press('End')
+    cy.get('#colorA').click()
+    isClosed()
+    cy.shouldHaveColor('colorA', black)
+    cy.location('search').should('be.empty')
+  })
+
+  it('does nothing when the current color is selected again', () => {
+    cy.window().then(win => {
+      const onChange = cy.stub().as('change')
+      win.document.querySelector('.colors-form').addEventListener('change', onChange)
+      cy.wrap(win.history.length).as('historyLength')
+    })
+    cy.pickColor('colorA', black)
+    isClosed()
+    cy.get('@change').should('not.have.been.called')
+    cy.location('search').should('be.empty')
+    cy.get('@historyLength').then(length => cy.window().its('history.length').should('equal', length))
+  })
+
+  it('finds options by typing', () => {
+    cy.clock()
+    press('g')
+    press('a')
+    press('r')
+    isOpen()
+    isActiveColor('garnet red')
+
+    cy.tick(500)
+    press('m')
+    isActiveColor('milkyway')
+    press('m')
+    isActiveColor('mimosa')
+    cy.tick(500)
+
+    press('a', { ctrlKey: true })
+    press('a', { metaKey: true })
+    isActiveColor('mimosa')
+    press('Enter')
+    cy.shouldHaveColor('colorA', 'F1C40F')
+  })
+
+  it('moves to the first match, and through the rest when the letter is repeated', () => {
+    // The current color, black, also starts with b but is not the first one
+    press('b')
+    isActiveColor('barley')
+    press('b')
+    isActiveColor('black')
+    press('b')
+    isActiveColor('black heather')
+    press('Escape')
+
+    press('Enter')
+    isActiveColor('black')
+    press('b')
+    isActiveColor('barley')
+  })
+
+  it('treats Space as part of the search while typing', () => {
+    cy.clock()
+    ;[...'black sheep'].forEach(key => press(key))
+    isOpen()
+    isActiveColor('black sheep')
+    cy.shouldHaveColor('colorA', black)
+
+    cy.tick(500)
+    press(' ')
+    isClosed()
+    cy.location('search').should('not.be.empty')
+  })
+
+  it('stays open without selecting when the window loses focus', () => {
+    press('Home')
+    // The combobox is still the active element, like when switching to another window
+    cy.get('#colorA').trigger('blur', { bubbles: false })
+    isOpen()
+    isActive(0)
+    cy.location('search').should('be.empty')
+    press('Escape')
+    isClosed()
+    cy.shouldHaveColor('colorA', black)
+  })
+
+  it('closes when tapped outside, even if the combobox keeps the focus', () => {
+    cy.get('#colorA').click()
+    cy.get('#colorA-listbox').should('be.visible')
+    cy.get('#colorA-listbox [role="option"]').first().trigger('pointerup', { pointerType: 'touch' })
+    cy.get('#colorA-listbox').should('be.visible')
+    cy.get('h1').trigger('pointerup', { pointerType: 'touch' })
+    cy.focused().should('have.id', 'colorA')
+    isClosed()
+    cy.location('search').should('be.empty')
+  })
+
+  it('focuses the combobox when the label is clicked', () => {
+    cy.get('#colorB-label').click()
+    cy.focused().should('have.id', 'colorB')
+  })
+})
+
+describe('Without JavaScript', () => {
+  it('highlights only the sections of the focused select', () => {
+    cy.intercept('/js/index.js', { headers: { 'content-type': 'text/javascript' }, body: '' })
+    cy.visit('/en/patterns/sweaters/simple/')
+    cy.get('#show-highlights').check()
+    cy.get('select#colorA').focus()
+    cy.get('.shirt [data-section="main"]').should('have.css', 'opacity', '1')
+    cy.get('.shirt [data-section="yoke1"]').should('have.css', 'opacity', '0.05')
+  })
+
+  ;[
+    ['simple', 4],
+    ['multicolor', 15]
+  ].forEach(([pattern, count]) => {
+    it(`has native selects and a submit button in the ${pattern} pattern`, () => {
+      cy.intercept('/js/index.js', { headers: { 'content-type': 'text/javascript' }, body: '' }).as('script')
+      cy.visit(`/fi/patterns/sweaters/${pattern}/`)
+      cy.wait('@script')
+      cy.get('[role="combobox"]').should('not.exist')
+      cy.get('.color-picker > select:visible').should('have.length', count)
+      cy.get('.color-picker > select')
+        .first()
+        .then($select => {
+          cy.get(`label[for="${$select[0].id}"]`).should('be.visible')
+          cy.wrap($select).select('EE1313')
+          cy.contains('button', 'Katso tulos').should('be.visible').click()
+          cy.location('search').should('contain', `${$select[0].name}=EE1313`)
+        })
+    })
+
+    it(`hides the native selects and the submit button with JavaScript in the ${pattern} pattern`, () => {
+      cy.visit(`/fi/patterns/sweaters/${pattern}/`)
+      cy.get('.combobox:visible').should('have.length', count)
+      cy.get('.color-picker > select').should('have.length', count).and('not.be.visible')
+      cy.contains('button', 'Katso tulos').should('not.be.visible')
+    })
   })
 })
 

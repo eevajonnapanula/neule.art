@@ -111,14 +111,84 @@ button:hover:not(:active) {
   border-color: var(--c-primary);
 }
 
-select {
-  padding: 0.5rem;
+.color-picker {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding-block: 0.5rem 1rem;
+}
+
+select,
+.combobox,
+.combobox-listbox {
+  box-sizing: border-box;
   background-color: var(--c-background);
   color: var(--c-text);
-  font-size: 1.3rem;
-  margin-top: 0.5rem;
   border: 0.15rem solid var(--c-text);
   border-radius: var(--border-radius);
+}
+
+.combobox,
+.combobox-listbox > [role='option'] {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem;
+  cursor: pointer;
+}
+
+select {
+  padding: 0.5rem;
+  font-size: 1.3rem;
+}
+
+select,
+.combobox {
+  margin-top: 0.5rem;
+}
+
+.combobox::after {
+  content: '';
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin: 0 0.5rem 0.25rem auto;
+  border: solid currentcolor;
+  border-width: 0 0.15rem 0.15rem 0;
+  transform: rotate(45deg);
+}
+
+.combobox-listbox {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% - 1rem);
+  inset-inline: 0;
+  max-height: min(20rem, 50vh);
+  margin-top: 0.25rem;
+  overflow-y: auto;
+}
+
+.combobox-listbox[hidden] {
+  display: none;
+}
+
+.combobox-listbox > [role='option']:hover {
+  background-color: var(--c-secondary);
+}
+
+.combobox-listbox > .active {
+  outline: 0.2rem solid var(--c-primary);
+  outline-offset: -0.2rem;
+}
+
+.combobox-listbox > [aria-selected='true']::after {
+  content: '';
+  flex-shrink: 0;
+  width: 0.4rem;
+  height: 0.8rem;
+  margin: 0 0.75rem 0.25rem auto;
+  border: solid currentcolor;
+  border-width: 0 0.2rem 0.2rem 0;
+  transform: rotate(45deg);
 }
 
 form[name^='contact'] select {
@@ -257,6 +327,8 @@ section {
   width: 1.5rem;
   border-radius: var(--border-radius);
   margin-right: 0.5rem;
+  flex-shrink: 0;
+  forced-color-adjust: none;
 }
 
 .cta-link {
@@ -426,14 +498,16 @@ section {
   transition: opacity 0.2s;
 }
 
-.color-picker-wrapper:has(#show-highlights:checked):has(.colors-form select:focus) .shirt [data-section] {
+.color-picker-wrapper:has(#show-highlights:checked):has(:where(.combobox, .colors-form select):focus)
+  .shirt
+  [data-section] {
   opacity: 0.05;
 }
 
-.color-picker-wrapper:has(#show-highlights:checked):has(select[name='a']:focus)
+.color-picker-wrapper:has(#show-highlights:checked):has([id='colorA']:focus)
   .shirt
   :is([data-section='main'], [data-section='yoke12']),
-.color-picker-wrapper:has(#show-highlights:checked):has(select[name='b']:focus)
+.color-picker-wrapper:has(#show-highlights:checked):has([id='colorB']:focus)
   .shirt
   :is(
     [data-section='sleevePrimary'],
@@ -444,10 +518,10 @@ section {
     [data-section='yoke8'],
     [data-section='yoke10']
   ),
-.color-picker-wrapper:has(#show-highlights:checked):has(select[name='c']:focus)
+.color-picker-wrapper:has(#show-highlights:checked):has([id='colorC']:focus)
   .shirt
   :is([data-section='sleeveSecondary'], [data-section='yoke3'], [data-section='yoke7'], [data-section='yoke11']),
-.color-picker-wrapper:has(#show-highlights:checked):has(select[name='d']:focus)
+.color-picker-wrapper:has(#show-highlights:checked):has([id='colorD']:focus)
   .shirt
   :is([data-section='yoke5'], [data-section='yoke9']),
 .color-picker-wrapper:has(#show-highlights:checked):has(#main-color:focus) .shirt [data-section='main'],
