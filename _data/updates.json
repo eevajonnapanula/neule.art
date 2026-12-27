@@ -1,6 +1,13 @@
 {
   "en": [
     {
+      "title": "Color pickers show the color!",
+      "datetime": "2026-12-27",
+      "items": [
+        "Color pickers now show the color in addition to the color name and colorway."
+      ]
+    },
+    {
       "title": "Colors can now be changed dynamically",
       "datetime": "2026-12-26",
       "items": [
@@ -161,7 +168,14 @@
       "items": ["The site is online!"]
     }
   ],
-  "fi": [    
+  "fi": [
+    {
+      "title": "Väriä valitessa näkee nyt myös värin!",
+      "datetime": "2026-12-27",
+      "items": [
+        "Värivalitsimen listassa näkyy nyt myös langan väri langan nimen ja värikoodin lisäksi. "
+      ]
+    },
     {
       "title": "Neuleen värit päivittyvät nyt heti",
       "datetime": "2026-12-26",
