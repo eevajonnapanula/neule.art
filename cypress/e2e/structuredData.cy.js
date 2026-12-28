@@ -1,7 +1,8 @@
 const locales = ['en', 'fi', 'no']
 const pickers = locales.flatMap(locale => ['simple', 'multicolor'].map(type => `/${locale}/patterns/sweaters/${type}/`))
 const yarnPages = locales.map(locale => `/${locale}/yarns/lettlopi/`)
-const pagesWithout = [...locales.flatMap(locale => [`/${locale}/`, `/${locale}/about/`]), '/404.html']
+const homepages = locales.map(locale => `/${locale}/`)
+const pagesWithout = [...locales.map(locale => `/${locale}/about/`), '/404.html']
 
 const getPage = path =>
   cy.request(path).then(({ body }) => {
@@ -38,7 +39,24 @@ describe('Structured data', () => {
     })
   })
 
-  it('is left out of pages without a picker or breadcrumbs', () => {
+  homepages.forEach(path => {
+    it(`describes the site on ${path}`, () => {
+      getPage(path).then(({ graphs }) => {
+        expect(graphs).to.deep.equal([
+          [
+            {
+              '@type': 'WebSite',
+              name: 'Neule.art',
+              url: 'https://neule.art/',
+              creator: { '@type': 'Person', name: 'Eevis Panula', url: 'https://eevis.codes' }
+            }
+          ]
+        ])
+      })
+    })
+  })
+
+  it('is left out of other pages', () => {
     pagesWithout.forEach(path => getPage(path).then(({ graphs }) => expect(graphs, path).to.have.length(0)))
   })
 })

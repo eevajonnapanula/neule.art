@@ -1,3 +1,12 @@
+const getPerson = ({ name, url }) => ({ '@type': 'Person', name, url })
+
+const getWebSite = ({ creator }, baseURL) => ({
+  '@type': 'WebSite',
+  name: 'Neule.art',
+  url: new URL('/', baseURL).toString(),
+  creator: getPerson(creator)
+})
+
 const getWebApplication = ({ name, url, description, language, creator }) => ({
   '@type': 'WebApplication',
   name,
@@ -7,7 +16,7 @@ const getWebApplication = ({ name, url, description, language, creator }) => ({
   operatingSystem: 'Any',
   inLanguage: language,
   isAccessibleForFree: true,
-  creator: { '@type': 'Person', name: creator.name, url: creator.url }
+  creator: getPerson(creator)
 })
 
 const getBreadcrumbList = (breadcrumbs, baseURL) => ({
@@ -20,8 +29,9 @@ const getBreadcrumbList = (breadcrumbs, baseURL) => ({
   }))
 })
 
-const getStructuredData = ({ webApplication, breadcrumbs, baseURL, ...page }) => {
+const getStructuredData = ({ webSite, webApplication, breadcrumbs, baseURL, ...page }) => {
   const graph = [
+    ...(webSite ? [getWebSite(page, baseURL)] : []),
     ...(webApplication ? [getWebApplication(page)] : []),
     ...(breadcrumbs?.length ? [getBreadcrumbList(breadcrumbs, baseURL)] : [])
   ]
