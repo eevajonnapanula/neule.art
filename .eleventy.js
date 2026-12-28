@@ -83,12 +83,6 @@ module.exports = function (eleventyConfig) {
       </div>`
   })
 
-  eleventyConfig.addShortcode('urlBuilder', function (query, path, pathToServerless, locale) {
-    const queryString = query ? getQueryString(query) : ''
-    const restOfTheUrl = query ? `${pathToServerless}${queryString}` : path
-    return `/${locale}/${restOfTheUrl}`
-  })
-
   eleventyConfig.addShortcode('randomColorsLink', function (locale) {
     const colorsArr = getRandomColors(yarnColors, [])
     const colors = `?a=${colorsArr[0].colorValue}&b=${colorsArr[1].colorValue}&c=${colorsArr[2].colorValue}&d=${colorsArr[3].colorValue}`
