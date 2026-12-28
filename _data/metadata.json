@@ -6,6 +6,10 @@
     "email": "hello@eevis.codes",
     "url": "https://eevis.codes"
   },
+  "creator": {
+    "name": "Eevis Panula",
+    "url": "https://eevis.codes"
+  },
   "baseURL": "https://neule.art",
   "en": {
     "metaTitle": "Neule.art - Color Picker for Knitting Patterns",

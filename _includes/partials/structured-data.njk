@@ -1,0 +1,13 @@
+{% set structuredData = {
+  webApplication: webApplication,
+  breadcrumbs: breadcrumbs,
+  baseURL: metadata.baseURL,
+  name: title | socialTitle,
+  url: metadata.baseURL + page.url,
+  description: description,
+  language: language or 'fi',
+  creator: metadata.creator
+} | structuredData %}
+{% if structuredData %}
+<script type="application/ld+json">{{ structuredData | safe }}</script>
+{% endif %}

@@ -5,6 +5,7 @@ const { adjustColor } = require('./helpers/adjustColor')
 const { getStoreSummary } = require('./helpers/getStoreSummary')
 const { getStoreUpdates } = require('./helpers/getStoreUpdates')
 const { getAlternates } = require('./helpers/getAlternates')
+const { getStructuredData } = require('./helpers/getStructuredData')
 const yarnColors = require('./_data/yarnColors.json')
 const translations = require('./_data/translations.json')
 const stock = require('./_data/stock.json')
@@ -190,6 +191,8 @@ module.exports = function (eleventyConfig) {
     const pageTitle = (title || '').replace(/\s*-\s*$/, '').trim()
     return pageTitle === 'Neule.art' ? '' : pageTitle
   })
+
+  eleventyConfig.addFilter('structuredData', getStructuredData)
 
   eleventyConfig.addFilter('breadcrumbTitle', function (pages, url) {
     return pages.find(page => page.url === url).data.breadcrumbs.find(breadcrumb => breadcrumb.current).title
