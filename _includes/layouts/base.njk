@@ -11,6 +11,10 @@
     <meta name="description" content="{{ metadata[locale].metaDescription }}" />
     <meta name="author" content="Eevis Panula" />
 
+    {% for alternate in collections.all | alternates(page.url) %}
+    <link rel="alternate" hreflang="{{ alternate.hreflang }}" href="{{ metadata.baseURL }}{{ alternate.url }}" />
+    {% endfor %}
+
     <!-- Open Graph / Facebook -->
 
     <meta property="og:title" content="{{ metadata[locale].metaTitle }}" />

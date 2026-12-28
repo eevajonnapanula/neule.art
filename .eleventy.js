@@ -4,6 +4,7 @@ const { parseColors, parseAllColors } = require('./helpers/getAvailableColors')
 const { adjustColor } = require('./helpers/adjustColor')
 const { getStoreSummary } = require('./helpers/getStoreSummary')
 const { getStoreUpdates } = require('./helpers/getStoreUpdates')
+const { getAlternates } = require('./helpers/getAlternates')
 const yarnColors = require('./_data/yarnColors.json')
 const translations = require('./_data/translations.json')
 const stock = require('./_data/stock.json')
@@ -188,6 +189,8 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter('getNewestUpdate', function (updates) {
     return updates[0]
   })
+
+  eleventyConfig.addFilter('alternates', getAlternates)
 
   eleventyConfig.addFilter('toISOString', function (value) {
     const date = value ? new Date(value) : new Date()
