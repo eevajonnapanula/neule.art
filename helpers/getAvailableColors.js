@@ -17,11 +17,11 @@ const parseColors = (allColors, locale) => {
 
   return `
     <ul class="yarn-availability-list">
-      ${colors.map(item => listItem(item.value, item.code, item.colorValue, item.availability, locale, true)).join('')}
+      ${colors.map(item => listItem(item.value, item.code, item.colorValue, item.availability, locale, 3, true)).join('')}
     </ul>`
 }
 
-const listItem = (yarnName, yarnCode, color, availability, locale, hideInitially = false) => {
+const listItem = (yarnName, yarnCode, color, availability, locale, headingLevel, hideInitially = false) => {
   const shopAvailability = Object.entries(availability)
     .filter(([, available]) => available)
     .map(([shop]) => shop)
@@ -60,7 +60,7 @@ const listItem = (yarnName, yarnCode, color, availability, locale, hideInitially
     hideInitially ? 'style="display: none;"' : ''
   } >
             <div class="color-swatch yarn-available-swatch" style="background-color: #${color}"></div>
-            <h2>${yarnName} (${yarnCode})</h2>
+            <h${headingLevel}>${yarnName} (${yarnCode})</h${headingLevel}>
             <div class="yarn-availability-shops">
              ${
                shopAvailability.length > 0
@@ -97,7 +97,7 @@ const parseAllColors = (yarnColors, locale) => {
             <label for="show-available">${translations[locale].colorAvailability.showOnlyAvailable}</label>
             <ul class="yarn-availability-list all-yarn">
               ${colors
-                .map(item => listItem(item.value, item.code, item.colorValue, item.availability, locale))
+                .map(item => listItem(item.value, item.code, item.colorValue, item.availability, locale, 2))
                 .join('')}
             </ul>
           </section>`

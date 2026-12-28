@@ -392,9 +392,11 @@ section {
   margin-right: 1rem;
 }
 
-.yarn-availability > h2 {
+.yarn-availability > h2,
+.yarn-availability > h3 {
   grid-area: title;
   margin: 0;
+  font-size: 1.5em;
 }
 
 #show-available {
