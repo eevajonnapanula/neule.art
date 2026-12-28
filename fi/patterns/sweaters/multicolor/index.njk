@@ -2,13 +2,15 @@
 layout: layouts/base.njk
 changeFreq: daily
 tags: 'sitemap'
-title: 'Värivalitsin Villapaidalle (moniväri) -'
+title: 'Kaarrokeneuleen värivalitsin (monivärinen) -'
+description: 'Valitse Léttlopi-värit islantilaisneuleen, norjalaisneuleen tai muun kaarrokeneuleen jokaiseen osaan ja katso, mistä kaupoista niitä löytyy.'
 permalink:
   build: '/fi/patterns/sweaters/multicolor/'
+webApplication: true
 breadcrumbs:
   - title: 'Etusivu'
     url: '/fi/'
-  - title: 'Villapaita (monivärinen)'
+  - title: 'Kaarrokeneule (monivärinen)'
     url: '/fi/patterns/sweaters/multicolor/'
     serverless: true
     current: true
@@ -17,7 +19,7 @@ breadcrumbs:
 {% set metaTitle = metadata[locale].metaTitle %} {% set metaDescription = metadata[locale].metaDescription %} {% set
 metaImage = metadata[locale].metaImage %} {% breadcrumbs breadcrumbs, locale, eleventy.serverless.query %}
 <section>
-  <h1>Valitse värit villapaitaan (enemmän värejä)</h1>
+  <h1>Valitse värit kaarrokeneuleeseen</h1>
   <p>{% riddariInfo locale %}</p>
 
   <div class="color-picker-wrapper switcher">

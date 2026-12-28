@@ -4,6 +4,8 @@ const { parseColors, parseAllColors } = require('./helpers/getAvailableColors')
 const { adjustColor } = require('./helpers/adjustColor')
 const { getStoreSummary } = require('./helpers/getStoreSummary')
 const { getStoreUpdates } = require('./helpers/getStoreUpdates')
+const { getAlternates } = require('./helpers/getAlternates')
+const { getStructuredData } = require('./helpers/getStructuredData')
 const yarnColors = require('./_data/yarnColors.json')
 const translations = require('./_data/translations.json')
 const stock = require('./_data/stock.json')
@@ -11,6 +13,7 @@ const stockChanges = require('./_data/stockChanges.json')
 
 module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy('img')
+  eleventyConfig.addPassthroughCopy('favicon.ico')
   eleventyConfig.addPassthroughCopy('css')
 
   eleventyConfig.addPassthroughCopy('js')
@@ -80,12 +83,6 @@ module.exports = function (eleventyConfig) {
           ${sortedColors.map(item => `<option value="${item.colorValue}">${item.value} (${item.code})</option>`).join('')}
         </select>
       </div>`
-  })
-
-  eleventyConfig.addShortcode('urlBuilder', function (query, path, pathToServerless, locale) {
-    const queryString = query ? getQueryString(query) : ''
-    const restOfTheUrl = query ? `${pathToServerless}${queryString}` : path
-    return `/${locale}/${restOfTheUrl}`
   })
 
   eleventyConfig.addShortcode('randomColorsLink', function (locale) {
@@ -187,6 +184,19 @@ module.exports = function (eleventyConfig) {
 
   eleventyConfig.addFilter('getNewestUpdate', function (updates) {
     return updates[0]
+  })
+
+  eleventyConfig.addFilter('alternates', getAlternates)
+
+  eleventyConfig.addFilter('socialTitle', function (title) {
+    const pageTitle = (title || '').replace(/\s*-\s*$/, '').trim()
+    return pageTitle === 'Neule.art' ? '' : pageTitle
+  })
+
+  eleventyConfig.addFilter('structuredData', getStructuredData)
+
+  eleventyConfig.addFilter('breadcrumbTitle', function (pages, url) {
+    return pages.find(page => page.url === url).data.breadcrumbs.find(breadcrumb => breadcrumb.current).title
   })
 
   eleventyConfig.addFilter('toISOString', function (value) {

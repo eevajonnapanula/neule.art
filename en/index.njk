@@ -3,17 +3,22 @@ layout: layouts/base.njk
 changeFreq: daily
 tags: 'sitemap'
 language: 'en'
+title: 'Color Picker for Knitting Patterns -'
+description: 'Preview yarn colors on knitting patterns before you knit. Try different color combinations and see which stores have the yarn.'
+webSite: true
 permalink:
   build: '/en/'
 ---
 
-<h1>Neule.art</h1>
+<h1>Try yarn colors before you knit</h1>
+
+<p>Neule.art is a free tool for trying out yarn colors on knitting patterns. Pick a pattern, test different color combinations and see which yarn stores have the colors.</p>
 
 <h2>Color Pickers for Patterns</h2>
 
 <ul>
-  <li><a href="/en/patterns/sweaters/simple/">Sweater (simple, 4 colors)</a></li>
-  <li><a href="/en/patterns/sweaters/multicolor/">Sweater (multiple colors)</a></li>
+  <li><a href="/en/patterns/sweaters/simple/">{{ collections.all | breadcrumbTitle('/en/patterns/sweaters/simple/') }}</a></li>
+  <li><a href="/en/patterns/sweaters/multicolor/">{{ collections.all | breadcrumbTitle('/en/patterns/sweaters/multicolor/') }}</a></li>
 </ul>
 
 <h2>Yarn Color Availability</h2>

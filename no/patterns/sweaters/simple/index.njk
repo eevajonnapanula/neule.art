@@ -1,15 +1,17 @@
 ---
 layout: layouts/base.njk
 changeFreq: daily
-title: 'Fargevelger for Genser - '
+title: 'Fargevelger for genser med rundfelling (vanlig, fire farger) -'
+description: 'Velg Léttlopi-farger til en islandsk, norsk eller annen genser med rundfelling, og se hvilke butikker som har garnet.'
 tags: 'sitemap'
 language: 'no'
 permalink:
   build: '/no/patterns/sweaters/simple/'
+webApplication: true
 breadcrumbs:
-  - title: 'Home'
+  - title: 'Hjem'
     url: '/no/'
-  - title: 'Sweater (simple, four colors)'
+  - title: 'Genser med rundfelling (vanlig, fire farger)'
     url: '/no/patterns/sweaters/simple/'
     serverless: true
     current: true
@@ -18,7 +20,7 @@ breadcrumbs:
 {% set metaTitle = metadata[locale].metaTitle %} {% set metaDescription = metadata[locale].metaDescription %} {% set
 metaImage = metadata[locale].metaImage %} {% breadcrumbs breadcrumbs, locale, eleventy.serverless.query %}
 <section>
-  <h1>Velg dine egne farger til genseren</h1>
+  <h1>Velg dine egne farger til en genser med rundfelling</h1>
   <p>{% riddariInfo locale %}</p>
 
   <div class="color-picker-wrapper switcher">

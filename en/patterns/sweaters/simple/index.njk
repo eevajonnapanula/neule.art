@@ -1,15 +1,17 @@
 ---
 layout: layouts/base.njk
 changeFreq: daily
-title: 'Color Picker for Sweater - '
+title: 'Yoke Sweater Color Picker (Simple, Four Colors) -'
+description: 'Pick Léttlopi colors for an Icelandic, Norwegian or other colorwork yoke sweater, and see which stores have the yarn.'
 tags: 'sitemap'
 language: 'en'
 permalink:
   build: '/en/patterns/sweaters/simple/'
+webApplication: true
 breadcrumbs:
   - title: 'Home'
     url: '/en/'
-  - title: 'Sweater (simple, four colors)'
+  - title: 'Yoke sweater (simple, four colors)'
     url: '/en/patterns/sweaters/simple/'
     serverless: true
     current: true
@@ -18,7 +20,7 @@ breadcrumbs:
 {% set metaTitle = metadata[locale].metaTitle %} {% set metaDescription = metadata[locale].metaDescription %} {% set
 metaImage = metadata[locale].metaImage %} {% breadcrumbs breadcrumbs, locale, eleventy.serverless.query %}
 <section>
-  <h1>Pick your colors for a sweater</h1>
+  <h1>Pick your colors for a yoke sweater</h1>
   <p>{% riddariInfo locale %}</p>
 
   <div class="color-picker-wrapper switcher">

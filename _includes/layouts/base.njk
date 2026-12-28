@@ -8,17 +8,24 @@
     <script defer src="https://eu.umami.is/script.js" data-website-id="fe704048-076a-4e4d-aded-b2fe5904a03b" data-domains="neule.art"></script>
 
     <meta name="title" content="{{ metadata[locale].metaTitle }}" />
-    <meta name="description" content="{{ metadata[locale].metaDescription }}" />
+    <meta name="description" content="{{ description or metadata[locale].metaDescription }}" />
     <meta name="author" content="Eevis Panula" />
+
+    {% if page.url !== '/404.html' %}
+    <link rel="canonical" href="{{ metadata.baseURL }}{{ page.url }}" />
+    {% endif %}
+    {% for alternate in collections.all | alternates(page.url) %}
+    <link rel="alternate" hreflang="{{ alternate.hreflang }}" href="{{ metadata.baseURL }}{{ alternate.url }}" />
+    {% endfor %}
 
     <!-- Open Graph / Facebook -->
 
-    <meta property="og:title" content="{{ metadata[locale].metaTitle }}" />
-    <meta property="og:description" content="{{ metadata[locale].metaDescription }}" />
+    <meta property="og:title" content="{{ (title | socialTitle) or metadata[locale].metaTitle }}" />
+    <meta property="og:description" content="{{ description or metadata[locale].metaDescription }}" />
 
     <meta property="og:url" content="{{ metadata.baseURL }}{{ page.url }}" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="{{ metadata[locale].metaTitle }}" />
+    <meta property="og:site_name" content="Neule.art" />
 
     <meta property="og:image" content="{{ metadata.baseURL }}{{ metadata[locale].imagePath }}" />
     <meta property="og:image:alt" content="{{ metadata[locale].altText }}" />
@@ -27,20 +34,17 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@EevisPanula" />
     <meta name="twitter:url" content="{{ metadata.baseURL }}{{ page.url }}" />
-    <meta name="twitter:title" content="{{ metadata[locale].metaTitle }}" />
-    <meta name="twitter:description" content="{{ metadata[locale].metaDescription }}" />
+    <meta name="twitter:title" content="{{ (title | socialTitle) or metadata[locale].metaTitle }}" />
+    <meta name="twitter:description" content="{{ description or metadata[locale].metaDescription }}" />
     <meta name="twitter:image" content="{{ metadata.baseURL }}{{ metadata[locale].imagePath }}" />
     <meta name="twitter:image:alt" content="{{ metadata[locale].altText }}" />
     <meta name="google-site-verification" content="O6FLaNnjyv-oo_PPUsNodOYEWp1w_lly_cx-bTdLg1g" />
-    {% if eleventy.serverless.query %}
-    <meta name="robots" content="noindex" />
-    {% endif %}
 
-    <link
-      rel="icon"
-      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧶</text></svg>"
-    />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
     <link rel="stylesheet" href="{{ '/css/index.css' | url }}" />
+    {% include "partials/structured-data.njk" %}
   </head>
   <body class="center">
     {% include "partials/header.njk" %}
