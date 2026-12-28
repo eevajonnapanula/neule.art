@@ -13,6 +13,7 @@ const stockChanges = require('./_data/stockChanges.json')
 
 module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy('img')
+  eleventyConfig.addPassthroughCopy('favicon.ico')
   eleventyConfig.addPassthroughCopy('css')
 
   eleventyConfig.addPassthroughCopy('js')
