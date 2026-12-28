@@ -3,26 +3,8 @@ permalink: '/robots.txt'
 eleventyExcludeFromCollections: true
 ---
 
-User-agent: *
-Disallow: /fi/patterns/sweaters/simple/colors/
-
-User-agent: *
-Disallow: /en/patterns/sweaters/simple/colors/
-
-User-agent: *
-Disallow: /fi/patterns/sweaters/multicolor/colors/
-
-User-agent: *
-Disallow: /en/patterns/sweaters/multicolor/colors/
-
 User-agent: * 
-Disallow /stock.json
-
-User-agent: * 
-Disallow /stock-changes.json
-
-User-agent: * 
-Allow: / 
-
+Disallow: /stock.json
+Disallow: /stock-changes.json
 
 Sitemap: {{ metadata.url }}/sitemap.xml
