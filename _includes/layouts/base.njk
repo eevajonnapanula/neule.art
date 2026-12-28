@@ -11,6 +11,9 @@
     <meta name="description" content="{{ metadata[locale].metaDescription }}" />
     <meta name="author" content="Eevis Panula" />
 
+    {% if page.url !== '/404.html' %}
+    <link rel="canonical" href="{{ metadata.baseURL }}{{ page.url }}" />
+    {% endif %}
     {% for alternate in collections.all | alternates(page.url) %}
     <link rel="alternate" hreflang="{{ alternate.hreflang }}" href="{{ metadata.baseURL }}{{ alternate.url }}" />
     {% endfor %}
@@ -36,9 +39,6 @@
     <meta name="twitter:image" content="{{ metadata.baseURL }}{{ metadata[locale].imagePath }}" />
     <meta name="twitter:image:alt" content="{{ metadata[locale].altText }}" />
     <meta name="google-site-verification" content="O6FLaNnjyv-oo_PPUsNodOYEWp1w_lly_cx-bTdLg1g" />
-    {% if eleventy.serverless.query %}
-    <meta name="robots" content="noindex" />
-    {% endif %}
 
     <link
       rel="icon"
