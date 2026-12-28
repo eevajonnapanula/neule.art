@@ -20,12 +20,12 @@
 
     <!-- Open Graph / Facebook -->
 
-    <meta property="og:title" content="{{ metadata[locale].metaTitle }}" />
+    <meta property="og:title" content="{{ (title | socialTitle) or metadata[locale].metaTitle }}" />
     <meta property="og:description" content="{{ description or metadata[locale].metaDescription }}" />
 
     <meta property="og:url" content="{{ metadata.baseURL }}{{ page.url }}" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="{{ metadata[locale].metaTitle }}" />
+    <meta property="og:site_name" content="Neule.art" />
 
     <meta property="og:image" content="{{ metadata.baseURL }}{{ metadata[locale].imagePath }}" />
     <meta property="og:image:alt" content="{{ metadata[locale].altText }}" />
@@ -34,7 +34,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@EevisPanula" />
     <meta name="twitter:url" content="{{ metadata.baseURL }}{{ page.url }}" />
-    <meta name="twitter:title" content="{{ metadata[locale].metaTitle }}" />
+    <meta name="twitter:title" content="{{ (title | socialTitle) or metadata[locale].metaTitle }}" />
     <meta name="twitter:description" content="{{ description or metadata[locale].metaDescription }}" />
     <meta name="twitter:image" content="{{ metadata.baseURL }}{{ metadata[locale].imagePath }}" />
     <meta name="twitter:image:alt" content="{{ metadata[locale].altText }}" />

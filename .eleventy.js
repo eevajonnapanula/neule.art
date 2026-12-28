@@ -186,6 +186,11 @@ module.exports = function (eleventyConfig) {
 
   eleventyConfig.addFilter('alternates', getAlternates)
 
+  eleventyConfig.addFilter('socialTitle', function (title) {
+    const pageTitle = (title || '').replace(/\s*-\s*$/, '').trim()
+    return pageTitle === 'Neule.art' ? '' : pageTitle
+  })
+
   eleventyConfig.addFilter('breadcrumbTitle', function (pages, url) {
     return pages.find(page => page.url === url).data.breadcrumbs.find(breadcrumb => breadcrumb.current).title
   })
