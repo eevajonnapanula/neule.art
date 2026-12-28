@@ -35,7 +35,7 @@ describe('Sweater Simple', () => {
   })
 
   it('loads with default values', () => {
-    cy.get('h1').contains('Valitse värit villapaitaan')
+    cy.get('h1').contains('Valitse värit kaarrokeneuleeseen')
     cy.get('[role="combobox"]').should('have.length', 4)
     colorOptions.fourColors.forEach(color => {
       cy.get('.color-picker > label').contains(`${translations.fi.fourColorTexts[color.labelKey]}:`)
@@ -145,7 +145,7 @@ describe('Sweater Multicolor', () => {
   })
 
   it('loads with default values', () => {
-    cy.get('h1').contains('Valitse värit villapaitaan')
+    cy.get('h1').contains('Valitse värit kaarrokeneuleeseen')
     cy.get('[role="combobox"]').should('have.length', 15)
     colorOptions.multipleColors.forEach(color => {
       cy.get('.color-picker > label').contains(`${translations.fi.multipleColorTexts[color.labelKey]}:`)

@@ -186,6 +186,10 @@ module.exports = function (eleventyConfig) {
 
   eleventyConfig.addFilter('alternates', getAlternates)
 
+  eleventyConfig.addFilter('breadcrumbTitle', function (pages, url) {
+    return pages.find(page => page.url === url).data.breadcrumbs.find(breadcrumb => breadcrumb.current).title
+  })
+
   eleventyConfig.addFilter('toISOString', function (value) {
     const date = value ? new Date(value) : new Date()
     return new Date(date).toISOString()
