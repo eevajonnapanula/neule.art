@@ -1,6 +1,14 @@
 {
   "en": [
     {
+      "title": "You can now share your colors as an image",
+      "datetime": "2026-12-30",
+      "items": [
+        "You can now share your selected colors as an image that shows the sweater along with each color's name and colorway.",
+        "The site now works better on small screens."
+      ]
+    },
+    {
       "title": "Color pickers show the color!",
       "datetime": "2026-12-27",
       "items": [
@@ -171,6 +179,14 @@
     }
   ],
   "fi": [
+    {
+      "title": "Värit voi nyt jakaa kuvana",
+      "datetime": "2026-12-30",
+      "items": [
+        "Valitsemasi värit voi nyt jakaa kuvana, jossa näkyy neule sekä lankojen nimet ja värikoodit.",
+        "Sivusto toimii nyt paremmin pienillä näytöillä."
+      ]
+    },
     {
       "title": "Värivalitsin näyttää nyt myös värit!",
       "datetime": "2026-12-27",
