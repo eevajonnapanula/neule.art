@@ -36,6 +36,17 @@ body {
   font-size: 1.3rem;
   font-family: Verdana, sans-serif;
   line-height: 1.5;
+
+  /* Long words, like Finnish compounds, break instead of making the page scroll sideways */
+  overflow-wrap: break-word;
+}
+
+/* Long words in headings break at syllables, in the page's language. Short words stay whole. */
+h1,
+h2,
+h3 {
+  hyphens: auto;
+  hyphenate-limit-chars: 10 4 4;
 }
 
 a {
@@ -361,12 +372,12 @@ section {
   margin: 0;
   gap: 0.5rem;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
 }
 
 .all-yarn {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
   gap: 0.5rem;
 }
 
@@ -407,13 +418,33 @@ section {
   grid-area: shops;
 }
 
+@media (width < 25rem) {
+  .yarn-availability {
+    grid-template-areas:
+      'color'
+      'title'
+      'shops';
+  }
+
+  .yarn-available-swatch {
+    width: 4rem;
+    height: 4rem;
+    margin: 0 0 0.75rem;
+  }
+
+  .yarn-availability > h2,
+  .yarn-availability > h3 {
+    font-size: 1.25em;
+  }
+}
+
 #show-available:checked ~ .yarn-availability-list .not-available {
   display: none;
 }
 
 .breadcrumbs {
   display: flex;
-  flex-direction: row;
+  flex-flow: row wrap;
   padding: 0;
   list-style: none;
 }
@@ -443,6 +474,30 @@ section {
 .google-play-wrapper {
   align-content: center;
   margin-top: 2rem;
+}
+
+.share-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.share-buttons > button.secondary {
+  display: inline-flex;
+  flex: 1 1 11rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: auto;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.share-buttons svg {
+  flex: none;
+  width: 1.3em;
+  height: 1.3em;
 }
 
 #share-status {
