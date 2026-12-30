@@ -382,6 +382,123 @@ describe('Copying the link', () => {
   })
 })
 
+describe('Sharing an image', () => {
+  const visit = (url, share) => {
+    cy.intercept('https://eu.umami.is/**', { statusCode: 204 })
+    cy.visit(url, {
+      onBeforeLoad: win => {
+        cy.stub(win.HTMLAnchorElement.prototype, 'click').as('download')
+        if (share) {
+          win.navigator.canShare = () => true
+          win.navigator.share = share
+        } else {
+          win.navigator.canShare = undefined
+        }
+      }
+    })
+  }
+
+  ;['fi', 'en', 'no'].forEach(locale => {
+    ;['simple', 'multicolor'].forEach(type => {
+      it(`shares the image in ${locale} ${type}`, () => {
+        const { shareImage } = translations[locale].share
+        const share = cy.stub().as('share').resolves()
+        const picker = type === 'simple' ? 'colorA' : 'main-color'
+
+        visit(`/${locale}/patterns/sweaters/${type}/`, share)
+        cy.pickColor(picker, 'EE1313')
+        cy.contains('button', shareImage).click()
+        cy.get('@share').should('have.been.calledOnce')
+        cy.get('@share')
+          .then(stub => {
+            const { files } = stub.firstCall.args[0]
+            expect(files).to.have.length(1)
+            expect(files[0].name).to.equal(`neule-art-${type}.png`)
+            expect(files[0].type).to.equal('image/png')
+            expect(files[0].size).to.be.greaterThan(0)
+            return cy.window().then(win => win.createImageBitmap(files[0]))
+          })
+          // Instagram's portrait size
+          .should(image => {
+            expect(image.width).to.equal(1080)
+            expect(image.height).to.equal(1350)
+          })
+        cy.get('#share-status').should('have.text', '')
+      })
+    })
+  })
+
+  it('combines the sections that have the same color', () => {
+    visit('/en/patterns/sweaters/multicolor/', cy.stub().as('share').resolves())
+    cy.window().then(win => cy.spy(win.CanvasRenderingContext2D.prototype, 'fillText').as('fillText'))
+    // The main color is stone blue
+    cy.pickColor('yoke12', '5D6D7E')
+    cy.get('#share-image').click()
+    cy.get('@share').should('have.been.calledOnce')
+    cy.get('@fillText').then(spy => {
+      const texts = spy.getCalls().map(call => call.args[0])
+      expect(texts).to.include('Main color and Yoke 12')
+      expect(texts).not.to.include('Yoke 12')
+      expect(texts.filter(text => text === 'stone blue\u00a0(9418)')).to.have.length(1)
+    })
+  })
+
+  it('downloads the image when sharing files is not supported', () => {
+    visit('/en/patterns/sweaters/multicolor/')
+    cy.get('#share-image').click()
+    cy.get('#share-status').should('have.text', translations.en.share.imageDownloaded)
+    cy.get('@download').should('have.been.calledOnce')
+    cy.get('@download').then(stub => {
+      const link = stub.firstCall.thisValue
+      expect(link.download).to.equal('neule-art-multicolor.png')
+      expect(link.href).to.match(/^blob:/)
+    })
+  })
+
+  it('says nothing when sharing is cancelled', () => {
+    visit('/en/patterns/sweaters/simple/', cy.stub().rejects(new DOMException('Cancelled', 'AbortError')))
+    cy.get('#share-image').click()
+    cy.wait(500)
+    cy.get('#share-status').should('have.text', '')
+  })
+
+  it('downloads the image when sharing fails', () => {
+    visit('/en/patterns/sweaters/simple/', cy.stub().rejects(new DOMException('Not allowed', 'NotAllowedError')))
+    cy.get('#share-image').click()
+    cy.get('#share-status').should('have.text', translations.en.share.imageDownloaded)
+    cy.get('@download').should('have.been.calledOnce')
+  })
+
+  it('tells when creating the image fails', () => {
+    const share = cy.stub().as('share').resolves()
+    visit('/en/patterns/sweaters/simple/', share)
+    cy.window().then(win => cy.stub(win.HTMLCanvasElement.prototype, 'toBlob').callsFake(callback => callback(null)))
+    cy.get('#share-image').click()
+    cy.get('#share-status').should('have.text', translations.en.share.imageFailed)
+    cy.get('@share').should('not.have.been.called')
+    cy.get('@download').should('not.have.been.called')
+  })
+
+  ;['simple', 'multicolor'].forEach(type => {
+    it(`keeps room for the shirt when the labels are long in ${type}`, () => {
+      visit(`/fi/patterns/sweaters/${type}/`, cy.stub().as('share').resolves())
+      cy.document().then(doc => {
+        doc.querySelectorAll('[id$="-label"]').forEach(label => {
+          label.textContent = `${label.textContent} ${'pitkä '.repeat(40)}`
+        })
+      })
+      cy.window().then(win => cy.spy(win.CanvasRenderingContext2D.prototype, 'drawImage').as('drawImage'))
+      cy.get('#share-image').click()
+      cy.get('@share').should('have.been.calledOnce')
+      cy.get('@drawImage').then(spy => {
+        const [, , , width, height] = spy.firstCall.args
+        expect(width).to.be.greaterThan(0)
+        expect(height).to.be.greaterThan(0)
+      })
+    })
+  })
+})
+
 describe('Without Intl.ListFormat', () => {
   it('still updates the page when a color is picked', () => {
     const summaryData = /(<script[^>]*id="store-summary-data"[^>]*>)[^]*?(<\/script>)/

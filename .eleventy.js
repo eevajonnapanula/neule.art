@@ -15,6 +15,10 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy('img')
   eleventyConfig.addPassthroughCopy('favicon.ico')
   eleventyConfig.addPassthroughCopy('css')
+  eleventyConfig.addPassthroughCopy({
+    'node_modules/@fontsource/roboto/files/roboto-latin-400-normal.woff2': 'fonts/roboto-400.woff2',
+    'node_modules/@fontsource/roboto/files/roboto-latin-700-normal.woff2': 'fonts/roboto-700.woff2'
+  })
 
   eleventyConfig.addPassthroughCopy('js')
 
@@ -235,10 +239,21 @@ module.exports = function (eleventyConfig) {
   })
 
   eleventyConfig.addShortcode('shareButtons', function (locale) {
-    const { shareLink, copied, failed } = translations[locale].share
+    const { shareLink, copied, failed, shareImage, imageDownloaded, imageFailed } = translations[locale].share
+    const icon = path =>
+      `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="${path}"/></svg>`
+    const linkIcon = icon(
+      'M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z'
+    )
+    const imageIcon = icon(
+      'M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z'
+    )
     return `
       <div class="share" hidden>
-        <button type="button" class="secondary" id="copy-link" data-copied="${copied}" data-failed="${failed}">${shareLink}</button>
+        <div class="share-buttons">
+          <button type="button" class="secondary" id="copy-link" data-copied="${copied}" data-failed="${failed}">${linkIcon}<span>${shareLink}</span></button>
+          <button type="button" class="secondary" id="share-image" data-downloaded="${imageDownloaded}" data-failed="${imageFailed}">${imageIcon}<span>${shareImage}</span></button>
+        </div>
         <p id="share-status" role="status"></p>
       </div>`
   })

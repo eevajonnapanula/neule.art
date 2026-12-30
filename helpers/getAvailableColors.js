@@ -60,7 +60,7 @@ const listItem = (yarnName, yarnCode, color, availability, locale, headingLevel,
     hideInitially ? 'style="display: none;"' : ''
   } >
             <div class="color-swatch yarn-available-swatch" style="background-color: #${color}"></div>
-            <h${headingLevel}>${yarnName} (${yarnCode})</h${headingLevel}>
+            <h${headingLevel}>${yarnName}&nbsp;(${yarnCode})</h${headingLevel}>
             <div class="yarn-availability-shops">
              ${
                shopAvailability.length > 0

@@ -13,7 +13,10 @@
     "share": {
       "shareLink": "Jaa linkki",
       "copied": "Linkki kopioitu.",
-      "failed": "Kopiointi ei onnistunut. Voit kopioida linkin selaimen osoiteriviltä."
+      "failed": "Kopiointi ei onnistunut. Voit kopioida linkin selaimen osoiteriviltä.",
+      "shareImage": "Jaa kuva",
+      "imageDownloaded": "Kuva ladattu.",
+      "imageFailed": "Kuvan luominen ei onnistunut."
     },
     "yarnAvailability": {
       "availableIn": "Saatavilla",
@@ -73,7 +76,10 @@
     "share": {
       "shareLink": "Share link",
       "copied": "Link copied",
-      "failed": "Copying didn't work. You can copy the link from the browser's address bar."
+      "failed": "Copying didn't work. You can copy the link from the browser's address bar.",
+      "shareImage": "Share image",
+      "imageDownloaded": "Image downloaded",
+      "imageFailed": "Creating the image didn't work."
     },
     "yarnAvailability": {
       "availableIn": "Available in",
@@ -133,7 +139,10 @@
     "share": {
       "shareLink": "Del lenke",
       "copied": "Lenken er kopiert",
-      "failed": "Kopieringen mislyktes. Du kan kopiere lenken fra adressefeltet i nettleseren."
+      "failed": "Kopieringen mislyktes. Du kan kopiere lenken fra adressefeltet i nettleseren.",
+      "shareImage": "Del bilde",
+      "imageDownloaded": "Bildet er lastet ned",
+      "imageFailed": "Det gikk ikke å lage bildet."
     },
     "yarnAvailability": {
       "availableIn": "Tilgjengelig i ",
